@@ -148,3 +148,37 @@ def finite_diff_cartesian_hessian(atoms, calc, delta=0.01):
             # H_jk = d^2E / (dx_j dx_k) = -dF_j / dx_k
             H[:, col] = -(f_plus - f_minus) / (2.0 * delta)
     return 0.5 * (H + H.T)
+
+
+def xtb_cli_cartesian_hessian(atoms, uhf=0, gfn=2):
+    """
+    Compute the Cartesian Hessian [3N x 3N, eV/A^2] using the standalone xtb CLI
+    (--gfn <gfn> --hess), avoiding the xtb-python 22.1 coordinate-plane gradient
+    asymmetry bug for symmetric molecules on x=0 or y=0 planes.
+    """
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    from ase.io import write as ase_write
+
+    n_dof = 3 * len(atoms)
+    with tempfile.TemporaryDirectory() as td:
+        xyz_path = Path(td) / "mol.xyz"
+        ase_write(xyz_path, atoms)
+        cmd = ["xtb", str(xyz_path), "--gfn", str(gfn), "--hess"]
+        if uhf:
+            cmd += ["--uhf", str(int(uhf))]
+        proc = subprocess.run(cmd, cwd=td, capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise RuntimeError(f"xtb CLI --hess failed (rc={proc.returncode}): {proc.stderr}")
+        hess_path = Path(td) / "hessian"
+        vals = []
+        for line in hess_path.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if not s or s.startswith("$"):
+                continue
+            vals.extend(float(x) for x in s.split())
+        H = np.array(vals[: n_dof * n_dof], dtype=float).reshape((n_dof, n_dof))
+    H_ev_a2 = H * (units.Hartree / (units.Bohr ** 2))
+    return 0.5 * (H_ev_a2 + H_ev_a2.T)
+

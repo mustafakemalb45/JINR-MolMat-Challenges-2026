@@ -38,9 +38,11 @@ JINR-MolMat-Challenges-2026/
 ├── REPRODUCIBILITY.md                     # Hardware, portable Conda/pip setups, and commands
 ├── CHALLENGE_TRACKER.md                   # Task-by-task implementation & audit matrix
 ├── SCIENTIFIC_VALIDATION.md               # Cross-challenge verification & diagnostic report
-├── hessian_eckart.py                      # Analytical Eckart translation/rotation Hessian projector
-├── revalidate_hessians_eckart.py          # 40-species Eckart Hessian revalidation driver
-├── eckart_hessian_revalidation_all40.json # Full signed 3N, rigid-body & internal spectra (40 species)
+├── hessian_eckart.py                             # Analytical Eckart Hessian projector & xtb CLI helper
+├── revalidate_hessians_eckart.py                 # 40-species Eckart Hessian revalidation driver
+├── eckart_hessian_revalidation_all40.json        # Full signed 3N, rigid-body & internal spectra (40 species)
+├── recalculate_xtb_thermo_from_eckart.py         # Recalculates xTB ZPE/thermal terms from Eckart spectra
+├── xtb_cli_eckart_thermochemistry_corrections.json # Original vs corrected xTB CLI thermochemistry comparison
 ├── environment.yml                        # Portable MLIP/CUDA Conda spec (molmatmodel)
 ├── environment_qm_backends.yml            # Portable native Windows QM Conda spec (qm_backends)
 ├── requirements.txt                       # Portable pip spec with PyTorch cu128 wheel index

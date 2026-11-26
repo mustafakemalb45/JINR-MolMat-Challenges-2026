@@ -101,10 +101,11 @@ $pyQM   = "$qm\python.exe"
 & $pyQM   Challenge_04\scripts\diels_alder_cyclohexene_pyscf_audit.py
 & $pyMACE Challenge_04\scripts\plot_challenge04.py
 
-# Independent Eckart-Projected Hessian Revalidation (all 40 species, Challenges 02-04)
+# Independent Eckart-Projected Hessian Revalidation & xTB CLI Thermochemistry Sync
 & $pyMACE revalidate_hessians_eckart.py --backend mace
 & $pyQM   revalidate_hessians_eckart.py --backend qm
 & $pyMACE revalidate_hessians_eckart.py --backend merge
+& $pyMACE recalculate_xtb_thermo_from_eckart.py
 
 # Challenge 05
 & $pyMACE Challenge_05\scripts\coronene_dimer_mace.py

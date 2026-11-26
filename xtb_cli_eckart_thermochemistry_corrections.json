@@ -1,0 +1,201 @@
+{
+  "description": "GFN2-xTB ZPE and 298.15 K thermal enthalpy corrections recalculated from validated xtb 6.7.1 CLI Eckart-projected frequencies (eckart_hessian_revalidation_all40.json) using preserved electronic energies, without rerunning geometry optimizations. Original xtb-python 22.1 outputs are preserved unmodified.",
+  "Challenge_02_ethane_combustion": {
+    "species": {
+      "C2H6": {
+        "E_elec_eV": -199.632814510532,
+        "ZPE_eV": 2.0199083893551513,
+        "H_thermal_eV": 0.12010193700200489,
+        "H_298K_eV": -197.49280418417484,
+        "G_298K_eV": -198.19554405751936,
+        "lowest_internal_cm1": 301.32,
+        "n_internal_modes": 18,
+        "orig_ZPE_eV": 2.021633607154328,
+        "dZPE_corr_minus_orig_kJ_mol": -0.1665
+      },
+      "O2": {
+        "E_elec_eV": -215.08201494147573,
+        "ZPE_eV": 0.10098202917443874,
+        "H_thermal_eV": 0.09000189706947026,
+        "H_298K_eV": -214.89103101523182,
+        "G_298K_eV": -215.52450224177753,
+        "lowest_internal_cm1": 1628.95,
+        "n_internal_modes": 1,
+        "orig_ZPE_eV": 0.10101203613134004,
+        "dZPE_corr_minus_orig_kJ_mol": -0.0029
+      },
+      "CO2": {
+        "E_elec_eV": -280.5072745543379,
+        "ZPE_eV": 0.32350452721460154,
+        "H_thermal_eV": 0.09880406743116055,
+        "H_298K_eV": -280.08496595969217,
+        "G_298K_eV": -280.7469583896878,
+        "lowest_internal_cm1": 600.3,
+        "n_internal_modes": 4,
+        "orig_ZPE_eV": 0.3159647121571789,
+        "dZPE_corr_minus_orig_kJ_mol": 0.7275
+      },
+      "H2O": {
+        "E_elec_eV": -137.97654232326934,
+        "ZPE_eV": 0.5475979050357767,
+        "H_thermal_eV": 0.10288370987456119,
+        "H_298K_eV": -137.326060708359,
+        "G_298K_eV": -137.90856103720145,
+        "lowest_internal_cm1": 1539.46,
+        "n_internal_modes": 3,
+        "orig_ZPE_eV": 0.5476174555214695,
+        "dZPE_corr_minus_orig_kJ_mol": -0.0019
+      }
+    },
+    "original_xtb_python_22_1": {
+      "dE_elec_kJ_mol": -2173.265,
+      "dZPE_kJ_mol": -9.687,
+      "dH_therm_kJ_mol": 8.091,
+      "dcH_298K_kJ_mol": -2174.861,
+      "rel_error_pct": -52.23
+    },
+    "corrected_xtb_cli_eckart": {
+      "dE_elec_kJ_mol": -2173.265,
+      "dZPE_kJ_mol": -8.061,
+      "dE_0K_kJ_mol": -2181.326,
+      "dH_therm_kJ_mol": 6.865,
+      "dcH_298K_eV": -22.536701,
+      "dcH_298K_kJ_mol": -2174.461,
+      "dcH_298K_kcal_mol": -519.709,
+      "abs_error_kJ_mol": -745.761,
+      "rel_error_pct": -52.2
+    },
+    "delta_corrected_minus_original_kJ_mol": 0.4
+  },
+  "Challenge_03_propene_hydrogenation": {
+    "species": {
+      "H2": {
+        "E_elec_eV": -26.740252842952128,
+        "ZPE_eV": 0.23270656001430362,
+        "H_thermal_eV": 0.08992400272157397,
+        "H_298K_eV": -26.41762228021625,
+        "G_298K_eV": -26.822435048273757,
+        "lowest_internal_cm1": 3753.81,
+        "n_internal_modes": 1,
+        "orig_ZPE_eV": 0.23281534947296054,
+        "dZPE_corr_minus_orig_kJ_mol": -0.0105
+      },
+      "C3H6": {
+        "E_elec_eV": -256.9371285300037,
+        "ZPE_eV": 2.1283300902943614,
+        "H_thermal_eV": 0.13917598201601322,
+        "H_298K_eV": -254.66962245769332,
+        "G_298K_eV": -255.49242429469976,
+        "lowest_internal_cm1": 166.25,
+        "n_internal_modes": 21,
+        "orig_ZPE_eV": 2.144938213745628,
+        "dZPE_corr_minus_orig_kJ_mol": -1.6024
+      },
+      "C3H8": {
+        "E_elec_eV": -285.7420885920674,
+        "ZPE_eV": 2.79332987168677,
+        "H_thermal_eV": 0.14903516052447685,
+        "H_298K_eV": -282.79972355985615,
+        "G_298K_eV": -283.63003671289886,
+        "lowest_internal_cm1": 206.82,
+        "n_internal_modes": 27,
+        "orig_ZPE_eV": 2.8292408920803584,
+        "dZPE_corr_minus_orig_kJ_mol": -3.4649
+      }
+    },
+    "original_xtb_python_22_1": {
+      "dE_elec_kJ_mol": -199.214,
+      "dZPE_kJ_mol": 43.562,
+      "dH_therm_kJ_mol": -8.789,
+      "dH_298K_kJ_mol": -164.441,
+      "rel_error_pct": -31.44
+    },
+    "corrected_xtb_cli_eckart": {
+      "dE_elec_kJ_mol": -199.214,
+      "dZPE_kJ_mol": 41.71,
+      "dE_0K_kJ_mol": -157.504,
+      "dH_therm_kJ_mol": -7.725,
+      "dH_298K_eV": -1.712479,
+      "dH_298K_kJ_mol": -165.229,
+      "dH_298K_kcal_mol": -39.491,
+      "abs_error_kJ_mol": -40.119,
+      "rel_error_pct": -32.07
+    },
+    "delta_corrected_minus_original_kJ_mol": -0.788
+  },
+  "Challenge_04a_diels_alder_acrylonitrile": {
+    "species": {
+      "C4H6": {
+        "E_elec_eV": -314.36503897269756,
+        "ZPE_eV": 2.252852999028456,
+        "H_thermal_eV": 0.1574526374128027,
+        "H_298K_eV": -311.9547333362563,
+        "G_298K_eV": -312.8224775599692,
+        "lowest_internal_cm1": 112.1,
+        "n_internal_modes": 24,
+        "orig_ZPE_eV": 2.2659293081084178,
+        "dZPE_corr_minus_orig_kJ_mol": -1.2617
+      },
+      "C3H3N": {
+        "E_elec_eV": -293.641705355381,
+        "ZPE_eV": 1.3400571608776137,
+        "H_thermal_eV": 0.14176989806958318,
+        "H_298K_eV": -292.1598782964338,
+        "G_298K_eV": -293.00803425708597,
+        "lowest_internal_cm1": 217.7,
+        "n_internal_modes": 15,
+        "orig_ZPE_eV": 1.3466040025255068,
+        "dZPE_corr_minus_orig_kJ_mol": -0.6317
+      },
+      "C7H9N_eq": {
+        "E_elec_eV": -610.8609865098557,
+        "ZPE_eV": 3.863253982803014,
+        "H_thermal_eV": 0.22568434755521594,
+        "H_298K_eV": -606.7720481794975,
+        "G_298K_eV": -607.8594831191133,
+        "lowest_internal_cm1": 99.75,
+        "n_internal_modes": 45,
+        "orig_ZPE_eV": 3.8632713660104683,
+        "dZPE_corr_minus_orig_kJ_mol": -0.0017
+      },
+      "C7H9N_ax": {
+        "E_elec_eV": -610.8529774719696,
+        "ZPE_eV": 3.8635682827434135,
+        "H_thermal_eV": 0.2247953163424654,
+        "H_298K_eV": -606.7646138728837,
+        "G_298K_eV": -607.8497281996856,
+        "lowest_internal_cm1": 84.68,
+        "n_internal_modes": 45,
+        "orig_ZPE_eV": 3.8636800490266148,
+        "dZPE_corr_minus_orig_kJ_mol": -0.0108
+      }
+    },
+    "conformer_analysis_corrected": {
+      "dH_ax_minus_eq_kJ_mol": 0.717,
+      "dG_ax_minus_eq_kJ_mol": 0.941,
+      "boltzmann_weight_eq": 0.5938,
+      "boltzmann_weight_ax": 0.4062
+    },
+    "original_xtb_python_22_1": {
+      "dE_elec_kJ_mol": -275.393,
+      "dZPE_kJ_mol": 24.193,
+      "dH_therm_kJ_mol": -5.215,
+      "drH_298K_eq_kJ_mol": -256.415,
+      "drH_298K_boltzmann_kJ_mol": -256.124,
+      "rel_error_pct": -50.74
+    },
+    "corrected_xtb_cli_eckart": {
+      "dE_elec_kJ_mol": -275.393,
+      "dZPE_kJ_mol": 26.084,
+      "dE_0K_kJ_mol": -249.308,
+      "dH_therm_kJ_mol": -7.095,
+      "drH_298K_eq_eV": -2.657437,
+      "drH_298K_eq_kJ_mol": -256.404,
+      "drH_298K_boltzmann_kJ_mol": -256.112,
+      "abs_error_eq_kJ_mol": -86.304,
+      "rel_error_eq_pct": -50.74
+    },
+    "delta_corrected_minus_original_eq_kJ_mol": 0.012,
+    "delta_corrected_minus_original_boltz_kJ_mol": 0.012
+  }
+}

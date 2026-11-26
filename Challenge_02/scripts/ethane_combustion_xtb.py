@@ -35,7 +35,12 @@ EXPT_DC_H = -1428.70  # kJ/mol
 def relax_molecule(name, uhf=0, fmax=5e-4):
     atoms = molecule(name)
     atoms.pbc = False
-    atoms.calc = XTB(method=METHOD, uhf=uhf)
+    # xtb-python's ASE XTB calculator reads initial_magnetic_moments rather than uhf=
+    if uhf == 2 and len(atoms) == 2:
+        atoms.set_initial_magnetic_moments([1.0, 1.0])
+    else:
+        atoms.set_initial_magnetic_moments([0.0] * len(atoms))
+    atoms.calc = XTB(method=METHOD)
     opt = BFGS(atoms, logfile=None)
     opt.run(fmax=fmax)
     e_opt = float(atoms.get_potential_energy())
@@ -47,19 +52,12 @@ def relax_molecule(name, uhf=0, fmax=5e-4):
 def analyze_vibrations(name, atoms, e_pot, geometry, symmetrynumber, spin=0):
     import sys
     sys.path.insert(0, str(BASE_DIR.parent))
-    from hessian_eckart import analyze_hessian_eckart
+    from hessian_eckart import analyze_hessian_eckart, xtb_cli_cartesian_hessian
 
-    vib_dir = OUT_DIR / f"_tmp_vib_xtb_{name}"
-    if vib_dir.exists():
-        shutil.rmtree(vib_dir)
-
-    vib = Vibrations(atoms, name=str(vib_dir), delta=0.01)
-    vib.run()
-    H_cart = vib.get_vibrations().get_hessian_2d()
-    vib.clean()
-    if vib_dir.exists():
-        shutil.rmtree(vib_dir)
-
+    # Use standalone xtb CLI --hess + Eckart projection to avoid the xtb-python 22.1
+    # coordinate-plane gradient asymmetry bug on symmetric x=0 / y=0 geometries.
+    uhf = 2 if spin == 1 else 0
+    H_cart = xtb_cli_cartesian_hessian(atoms, uhf=uhf, gfn=2)
     eck = analyze_hessian_eckart(atoms, H_cart)
     freqs_cm1 = eck["internal_projected_frequencies_cm1"]
     n_imag = eck["n_imag_internal_genuine"]

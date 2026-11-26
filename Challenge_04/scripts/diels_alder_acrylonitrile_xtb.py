@@ -97,20 +97,13 @@ def main():
         f_res = float(np.abs(atoms.get_forces()).max())
         write(GEOM_DIR / f"{label}_xtb_opt.xyz", atoms)
 
-        vib_dir = OUT_DIR / f"_tmp_vib_xtb_{label}"
-        if vib_dir.exists():
-            shutil.rmtree(vib_dir)
         import sys
         sys.path.insert(0, str(BASE_DIR.parent))
-        from hessian_eckart import analyze_hessian_eckart
+        from hessian_eckart import analyze_hessian_eckart, xtb_cli_cartesian_hessian
 
-        vib = Vibrations(atoms, name=str(vib_dir), delta=0.01)
-        vib.run()
-        H_cart = vib.get_vibrations().get_hessian_2d()
-        vib.clean()
-        if vib_dir.exists():
-            shutil.rmtree(vib_dir)
-
+        # Use standalone xtb CLI --hess + Eckart projection to avoid the xtb-python 22.1
+        # coordinate-plane gradient asymmetry bug on symmetric x=0 / y=0 geometries.
+        H_cart = xtb_cli_cartesian_hessian(atoms, uhf=0, gfn=2)
         eck = analyze_hessian_eckart(atoms, H_cart)
         freqs = eck["internal_projected_frequencies_cm1"]
         n_imag = eck["n_imag_internal_genuine"]
