@@ -8,72 +8,71 @@
 
 ## 1. Official Challenge Requirements
 
-From `exercise_04/README.md` in the official course repository (`commit 7e295b8`), Challenge 04 comprises **two explicit tasks**:
+From `exercise_04/README.md` (`commit 7e295b8`), Challenge 04 has two explicit tasks:
 
-1. **Challenge 04a — Substituted Diels–Alder Reaction (`MOPAC`, `xTB`, `MACE`):**
+1. **Challenge 04a (`MOPAC`, `xTB`, `MACE`):** Gas-phase Diels–Alder enthalpy for:
    $$\mathrm{C_4H_6(g,\;1,3\text{-}butadiene) + C_3H_3N(g,\;acrylonitrile) \longrightarrow C_7H_9N(g,\;4\text{-}cyanocyclohexene)}$$
-   - NIST / Pedley gas-phase formation enthalpies ($\Delta_f H^\circ_{298.15\text{ K}}$):
-     - 1,3-Butadiene: $+110.0 \pm 0.8\text{ kJ/mol}$
-     - Acrylonitrile: $+180.6 \pm 1.7\text{ kJ/mol}$
-     - 4-Cyanocyclohexene: $+120.5 \pm 1.5\text{ kJ/mol}$
-   - Standard reaction enthalpy: **$\Delta_r H^\circ(298.15\text{ K}) = -170.1\text{ kJ/mol}$** ($-1.7630\text{ eV}$, $-40.65\text{ kcal/mol}$).
+   - **Instructor-provided reference (`exercise_04/README.md`):** 1,3-butadiene $+110.0 \pm 0.8$, acrylonitrile $+180.6 \pm 1.7$, 4-cyanocyclohexene $+120.5 \pm 1.5\text{ kJ/mol}$ $\implies \Delta_r H^\circ(298.15\text{ K}) = \mathbf{-170.1\text{ kJ/mol}}$ ($-1.763\text{ eV}$).
+   - *Reference Audit Note:* Independent verification against the NIST Chemistry WebBook confirmed gas-phase $\Delta_f H^\circ$ entries for 1,3-butadiene (CAS 106-99-0, ATcT $+111.23 \pm 0.28\text{ kJ/mol}$) and acrylonitrile (CAS 107-13-1, legacy NIST/Pedley $+180.6 \pm 1.7\text{ kJ/mol}$; ATcT $+187.23 \pm 0.60\text{ kJ/mol}$), whereas **4-cyanocyclohexene (3-cyclohexene-1-carbonitrile, CAS 100-45-8) does not have an evaluated experimental gas-phase $\Delta_f H^\circ$ entry in the NIST WebBook**. Therefore, $-170.1\text{ kJ/mol}$ is treated explicitly as the instructor-provided benchmark value rather than a primary NIST experimental determination.
 
-2. **Challenge 04b — Parent Example Diels–Alder Reaction with `PySCF`:**
+2. **Challenge 04b (`PySCF`):** Gas-phase Diels–Alder enthalpy for the parent example reaction:
    $$\mathrm{C_4H_6(g,\;1,3\text{-}butadiene) + C_2H_4(g,\;ethene) \longrightarrow C_6H_{10}(g,\;cyclohexene)}$$
-   - NIST gas-phase reaction enthalpy: **$\Delta_r H^\circ(298.15\text{ K}) = -166.7\text{ kJ/mol}$** ($-1.7277\text{ eV}$, $-39.84\text{ kcal/mol}$).
+   - NIST / course reference: $\Delta_r H^\circ(298.15\text{ K}) = \mathbf{-166.7\text{ kJ/mol}}$ (ATcT check: $-4.24 - (111.23 + 52.47) = -167.9\text{ kJ/mol}$).
 
 ---
 
 ## 2. Scientific Background
 
-The Diels–Alder $[4+2]$ cycloaddition is a concerted pericyclic reaction converting two $\mathrm{C=C}$ $\pi$ bonds into two new $\mathrm{C-C}$ $\sigma$ bonds in a six-membered half-chair cyclohexene ring.
-- **Substituent Effect (Acrylonitrile vs. Ethene):** Introducing the electron-withdrawing cyano group ($-\mathrm{C\equiv N}$) lowers the dienophile LUMO (accelerating kinetics dramatically) while shifting the thermodynamic exothermicity only modestly from $-166.7\text{ kJ/mol}$ (ethene) to $-170.1\text{ kJ/mol}$ (acrylonitrile, $\Delta\Delta_r H^\circ = -3.4\text{ kJ/mol}$) because conjugation between $\mathrm{C=C}$ and $\mathrm{C\equiv N}$ in acrylonitrile is lost upon cycloaddition.
-- **Conformer Stereochemistry of 4-Cyanocyclohexene:** Substitution at C4 of half-chair cyclohexene creates **equatorial (`eq`)** and **axial (`ax`)** conformers. Because $-\mathrm{C\equiv N}$ is linear and sterically compact ($A$-value in cyclohexane $\approx 0.7\text{–}1.0\text{ kJ/mol}$), both conformers are populated at $298.15\text{ K}$ and must be evaluated explicitly.
-- **Basis-Set & Dispersion Sensitivity in Associative Cycloadditions:** Because two isolated molecules condense into a single compact ring, double-zeta basis sets (`def2-SVP`) suffer substantial basis-set superposition and incompleteness errors (BSSE/BSIE $\sim 30\text{ kJ/mol}$), while standard non-dispersion hybrid functionals (`B3LYP`) underbind cycloadditions by $\sim 40\text{ kJ/mol}$ due to missing intramolecular dispersion in the cyclic adduct.
+The $[4+2]$ Diels–Alder cycloaddition converts two $\mathrm{C=C}$ $\pi$ bonds into two $\mathrm{C-C}$ $\sigma$ bonds within a six-membered half-chair cyclohexene ring. Substituting ethene with acrylonitrile ($-\mathrm{C\equiv N}$) produces equatorial (`eq`) and axial (`ax`) half-chair conformers of 4-cyanocyclohexene, both of which are thermally populated at $298.15\text{ K}$ due to the small steric $A$-value of linear $-\mathrm{C\equiv N}$. For DFT modeling of associative ring-forming reactions, both **basis-set convergence** (incompleteness error BSIE + superposition error BSSE) and **proper functional–dispersion pairing** (avoiding VV10+D3 or bare-functional+D3 double-counting) are critical.
 
 ---
 
-## 3. Computational Methodology
+## 3. Computational Methodology & LibXC / Dispersion Verification
 
 ### 3.1 Challenge 04a (`MACE-OFF23`, `MOPAC PM7`, `GFN2-xTB`)
-- **Molecular Construction:** `C4H6` ($s$-trans 1,3-butadiene, $C_{2h}$, $\sigma=2$) from `molecule("butadiene")`; `C3H3N` (acrylonitrile, $C_s$, $\sigma=1$) from `molecule("H2CCHCN")`; **both** `C7H9N_eq` and `C7H9N_ax` conformers of 4-cyanocyclohexene ($C_1$, $\sigma=1$, 17 atoms) built directly from the half-chair cyclohexene ring by replacing the equatorial or axial C4 hydrogen with a linear $-\mathrm{C\equiv N}$ group.
-- **Convergence & Vibrations:** Tight ASE `BFGS` (`fmax = 0.0005 eV/Å`), followed by finite-difference harmonic Hessian (`ASE Vibrations`, $\delta = 0.01\text{ \AA}$) confirming $n_\mathrm{imag} = 0$ for every reactant and both product conformers across all three methods.
-- **Thermochemistry:** `ASE IdealGasThermo` at $298.15\text{ K}$ for `MACE-OFF23` and `GFN2-xTB` (reporting both global-minimum `eq` and Boltzmann-weighted conformer enthalpy using $\Delta G^\circ_{298}(\mathrm{ax-eq})$); direct `FINAL HEAT OF FORMATION` at $298.15\text{ K}$ for `MOPAC PM7`.
+- **Conformer Scope (Local vs. Global Minima):** `C4H6` initialized as *s*-trans ($C_{2h}$, $\sigma=2$, known global minimum; *s*-cis/gauche lies $\sim 12\text{ kJ/mol}$ higher); `C3H3N` planar $C_s$ ($\sigma=1$); both equatorial (`C7H9N_eq`) and axial (`C7H9N_ax`) half-chair conformers of 4-cyanocyclohexene ($\sigma=1$) optimized independently (higher-energy boat conformers were not sampled).
+- **Convergence:** ASE `BFGS` (`fmax = 5e-4 eV/Å`) + harmonic `ASE Vibrations` ($\delta = 0.01\text{ \AA}$). All 12 species-method stationary points verified as true local minima ($n_\mathrm{imag} = 0$).
 
-### 3.2 Challenge 04b (`PySCF` All-Electron DFT)
-- **Optimization & Harmonic Vibrations (`scripts/diels_alder_cyclohexene_pyscf.py`):** Adapted from `exercise_04/pyscf-ase/diels-alder-pyscf.py` using native Windows `PySCF 2.15.1` + `simple-dftd3 1.4.0` (`dftd3.pyscf`) with RI-JK density fitting (`density_fit=True`), `grid_level=4`, `conv_tol=1e-10`, analytic gradients (`grid_response=True`), `BFGS` (`fmax = 0.001 eV/Å`), and harmonic `ASE Vibrations` ($\delta = 0.01\text{ \AA}$) at `ωB97X-D3(BJ)/def2-SVP` (16 OpenMP threads).
-- **Basis-Set & Functional Diagnostic Benchmark (`scripts/diels_alder_cyclohexene_pyscf_benchmark.py`):** To isolate basis-set error (`def2-SVP` $\to$ `def2-TZVP`) and verify dispersion double-counting on `ωB97X`, single-point `def2-TZVP` energies were evaluated on the verified stationary geometries across `ωB97M-V` (exact VV10 nonlocal correlation), `ωB97X-V`, `ωB97X-D + D3(BJ)`, `ωB97X` (bare & `+D3(BJ)`), `B3LYP` (bare & `-D3(BJ)`), and `PBE0-D3(BJ)`, combined with the verified harmonic ZPE + thermal enthalpy correction ($\Delta\mathrm{ZPE} + \Delta H_\mathrm{therm} = +28.25 - 8.42 = +19.84\text{ kJ/mol}$).
+### 3.2 Challenge 04b (`PySCF 2.15.1` + `simple-dftd3 1.4.0`)
+- **Geometry Optimization & Harmonic Frequencies (`scripts/diels_alder_cyclohexene_pyscf.py`):** `wb97x` (`HYB_GGA_XC_WB97X`) + `dftd3.pyscf(version="d3bj")` with `def2-SVP` (RI-JK density fitting, `grid_level=4`, `conv_tol=1e-10`, analytic gradients with `grid_response=True`, `BFGS fmax = 1e-3 eV/Å`, `ASE Vibrations delta = 0.01 Å`), confirming $n_\mathrm{imag} = 0$ for $\mathrm{C_4H_6}$, $\mathrm{C_2H_4}$, and half-chair $\mathrm{C_6H_{10}}$ ($C_2$, $\sigma=2$).
+- **Exact LibXC & Dispersion Audit (`scripts/diels_alder_cyclohexene_pyscf_audit.py`):**
+  - LibXC parameters verified directly via `pyscf.dft.libxc`:
+    - `b3lyp`: `rsh=(0.0, 0.2, 0.0)`, `nlc=()`
+    - `pbe0`: `rsh=(0.0, 0.25, 0.0)`, `nlc=()`
+    - `wb97x` (2008): `rsh=(0.3, 1.0, -0.842294)`, `nlc=()`
+    - `wb97x_v`: `rsh=(0.3, 1.0, -0.833)`, `nlc=(((6.0, 0.01), 1),)` (VV10 enabled by default!)
+    - `wb97m_v`: `rsh=(0.3, 1.0, -0.85)`, `nlc=(((6.0, 0.01), 1),)` (VV10 enabled by default!)
+  - **Strict Prevention of VV10 + D3(BJ) Double-Counting:** For `ωB97M-D3(BJ)` and `ωB97X-D3(BJ)` (Najibi & Goerigk 2018 parameterization based on the `wb97m_v` / `wb97x_v` XC kernels), VV10 was **explicitly disabled** (`mf.nlc = ""` and `mf.do_nlc = lambda *a, **kw: False`), verified quantitatively by comparing `wb97m_v` (VV10 ON: $\Delta E = -198.36\text{ kJ/mol}$) vs `wb97m_v` (VV10 OFF, no D3: $\Delta E = -173.25\text{ kJ/mol}$, proving VV10 contributes $-25.11\text{ kJ/mol}$) vs `wb97m_v` (VV10 OFF + `simple-dftd3` `RationalDampingParam(method="wb97m")`: $\Delta E = -173.25 - 19.21 = -192.47\text{ kJ/mol}$).
+  - **Quantitative Basis-Set Ladder & BSSE Decomposition:** Evaluated `def2-SVP → def2-TZVP → def2-QZVP` single points and Boys–Bernardi ghost-basis fragment counterpoise at `def2-SVP` and `def2-TZVP` (partitioning the adduct into $\mathrm{C_4H_6}$ and $\mathrm{C_2H_4}$ UKS triplet moieties at the adduct geometry to separate ghost-basis borrowing BSSE from intrinsic BSIE).
 
 ---
 
 ## 4. Software and Model Versions
 
-| Task / Method | Software / Checkpoint | Precision / Device | Script |
+| Task / Method | Software / Checkpoint | Platform / Precision | Script |
 | :--- | :--- | :--- | :--- |
-| **04a: MACE-OFF23 (med.)** | `mace-torch 0.3.17`, `PyTorch 2.11.0+cu128` | `float64`, RTX 5090 CUDA | `scripts/diels_alder_acrylonitrile_mace.py` |
+| **04a: MACE-OFF23 (med.)** | `mace-torch 0.3.17`, `PyTorch 2.11.0+cu128` | RTX 5090 CUDA (`float64`) | `scripts/diels_alder_acrylonitrile_mace.py` |
 | **04a: MOPAC PM7** | `MOPAC 23.2.5`, `ASE 3.29.0` | Native `win-64` CPU | `scripts/diels_alder_acrylonitrile_mopac.py` |
 | **04a: GFN2-xTB** | `xtb 6.7.1`, `xtb-python 22.1` | Native `win-64` CPU | `scripts/diels_alder_acrylonitrile_xtb.py` |
-| **04b: PySCF Opt + Freq + TZVP** | `PySCF 2.15.1`, `simple-dftd3 1.4.0`, `libxc 7.1.2` | Native `win-64` CPU (16 OpenMP threads) | `scripts/diels_alder_cyclohexene_pyscf.py` & `*_benchmark.py` |
+| **04b: PySCF Opt/Freq + Audit** | `PySCF 2.15.1`, `simple-dftd3 1.4.0`, `libxc 7.1.2` | Native `win-64` CPU (16 threads) | `scripts/diels_alder_cyclohexene_pyscf.py` & `*_audit.py` |
 
 ---
 
 ## 5. Execution Instructions
 
 ```powershell
-# Challenge 04a — MACE-OFF23 (GPU, molmatmodel env)
+$EnvRoot = "D:\JINR-MolMat-2026"
 $env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
-D:\JINR-MolMat-2026\envs\molmatmodel\python.exe Challenge_04\scripts\diels_alder_acrylonitrile_mace.py
+& "$EnvRoot\envs\molmatmodel\python.exe" Challenge_04\scripts\diels_alder_acrylonitrile_mace.py
 
-# Challenge 04a & 04b — MOPAC, xTB, and PySCF (CPU, qm_backends env)
-$qm = "D:\JINR-MolMat-2026\envs\qm_backends"
+$qm = "$EnvRoot\envs\qm_backends"
 $env:PATH = "$qm\Library\bin;$qm\Scripts;$qm;$env:PATH"
 & "$qm\python.exe" Challenge_04\scripts\diels_alder_acrylonitrile_mopac.py
 & "$qm\python.exe" Challenge_04\scripts\diels_alder_acrylonitrile_xtb.py
 & "$qm\python.exe" Challenge_04\scripts\diels_alder_cyclohexene_pyscf.py
-& "$qm\python.exe" Challenge_04\scripts\diels_alder_cyclohexene_pyscf_benchmark.py
+& "$qm\python.exe" Challenge_04\scripts\diels_alder_cyclohexene_pyscf_audit.py
 
-# Generate comparative figure
-D:\JINR-MolMat-2026\envs\molmatmodel\python.exe Challenge_04\scripts\plot_challenge04.py
+& "$EnvRoot\envs\molmatmodel\python.exe" Challenge_04\scripts\plot_challenge04.py
 ```
 
 ---
@@ -82,35 +81,43 @@ D:\JINR-MolMat-2026\envs\molmatmodel\python.exe Challenge_04\scripts\plot_challe
 
 ### 6.1 Challenge 04a: 1,3-Butadiene + Acrylonitrile $\longrightarrow$ 4-Cyanocyclohexene ($298.15\text{ K}$)
 
-| Method | $\Delta E_\mathrm{elec}$ (kJ/mol) | $\Delta\mathrm{ZPE}$ (kJ/mol) | $\Delta H_\mathrm{therm}$ (kJ/mol) | $\Delta_r H^\circ_{298}$ (`eq`, kJ/mol) | Boltzmann $\Delta_r H^\circ_{298}$ | $\Delta H(\mathrm{ax-eq})$ (kJ/mol) | Error vs. NIST (`eq`) | Rel. Error (%) |
+| Method | $\Delta E_\mathrm{elec}$ (kJ/mol) | $\Delta\mathrm{ZPE}$ (kJ/mol) | $\Delta H_\mathrm{therm}$ (kJ/mol) | $\Delta_r H^\circ_{298}$ (`eq`, kJ/mol) | Boltzmann $\Delta_r H^\circ_{298}$ | $\Delta H(\mathrm{ax-eq})$ (kJ/mol) | Error vs. Course Ref. (`-170.1`) | Rel. Error (%) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **MACE-OFF23 (med.)** | $-193.32$ | $+24.76$ | $-6.80$ | **$-175.36$** | **$-174.87$** | $+1.53$ (`67.8% eq`) | **$-5.26$** (`-4.77` Boltz.) | **$-3.09\%$** |
-| **MOPAC PM7** | — *(built-in)* | — *(built-in)* | — | **$-181.58$** | — | $+2.39$ | **$-11.48$** | **$-6.75\%$** |
+| **MACE-OFF23 (med.)** | $-193.32$ | $+24.76$ | $-6.80$ | **$-175.36$** | **$-174.87$** | $+1.53$ (`67.8% eq`) | $-5.26$ (`-4.77` Boltz.) | $-3.09\%$ |
+| **MOPAC PM7** | — *(built-in)* | — *(built-in)* | — | **$-181.58$** | — | $+2.39$ | $-11.48$ | $-6.75\%$ |
 | **GFN2-xTB** | $-275.39$ | $+24.19$ | $-5.22$ | **$-256.42$** | $-256.12$ | $+0.72$ (`59.6% eq`) | $-86.32$ | $-50.74\%$ |
-| **NIST / Pedley Ref.** | — | — | — | **$-170.10$** | — | — | $0.00$ | $0.00\%$ |
-
-All 12 stationary points (4 species $\times$ 3 methods) converged tightly ($f_\max \le 4.8\times 10^{-4}\text{ eV/\AA}$) with $n_\mathrm{imag} = 0$.
+| **Course Ref. (`Ex. 04`)** | — | — | — | **$-170.10$** | — | — | $0.00$ | $0.00\%$ |
 
 ### 6.2 Challenge 04b: 1,3-Butadiene + Ethene $\longrightarrow$ Cyclohexene via `PySCF` ($298.15\text{ K}$)
 
-**Optimized Geometries & Harmonic Vibrations (`ωB97X-D3(BJ)/def2-SVP`, all $n_\mathrm{imag} = 0$):**
-- $\mathrm{C_4H_6}$: 18 BFGS steps, $f_\max = 9.41\times 10^{-4}\text{ eV/\AA}$, $\mathrm{ZPE} = 2.3346\text{ eV}$, $r(\mathrm{C=C}) = 1.3355\text{ \AA}$ (Expt $1.341\text{ \AA}$).
-- $\mathrm{C_2H_4}$: 9 BFGS steps, $f_\max = 6.69\times 10^{-5}\text{ eV/\AA}$, $\mathrm{ZPE} = 1.3959\text{ eV}$, $r(\mathrm{C=C}) = 1.3293\text{ \AA}$ (Expt $1.339\text{ \AA}$).
-- $\mathrm{C_6H_{10}}$: 64 BFGS steps, $f_\max = 6.87\times 10^{-4}\text{ eV/\AA}$, $\mathrm{ZPE} = 4.0233\text{ eV}$, $r(\mathrm{C=C}) = 1.3352\text{ \AA}$ (Expt $1.335\text{ \AA}$ — accurate to $0.0002\text{ \AA}$!), ring $\mathrm{C-C}$ = $1.5050, 1.5266, 1.5254\text{ \AA}$ (exact $C_2$ half-chair symmetry).
-- Verified harmonic corrections: **$\Delta\mathrm{ZPE} = +28.25\text{ kJ/mol}$**, **$\Delta H_\mathrm{therm} = -8.42\text{ kJ/mol}$** (total $\Delta H_\mathrm{corr} = +19.84\text{ kJ/mol}$).
+Harmonic vibrational analysis at `ωB97X+D3(BJ)/def2-SVP` (all $n_\mathrm{imag}=0$): $\mathrm{C_4H_6}$ $\mathrm{ZPE}=2.3346\text{ eV}$, $\mathrm{C_2H_4}$ $\mathrm{ZPE}=1.3959\text{ eV}$, $\mathrm{C_6H_{10}}$ $\mathrm{ZPE}=4.0233\text{ eV}$ ($r(\mathrm{C=C}) = 1.3352\text{ \AA}$ vs $1.335\text{ \AA}$ expt.); giving **$\Delta\mathrm{ZPE} = +28.25\text{ kJ/mol}$**, **$\Delta H_\mathrm{therm} = -8.42\text{ kJ/mol}$** ($\Delta H_\mathrm{corr} = +19.84\text{ kJ/mol}$).
 
-| PySCF Level of Theory (`// ωB97X-D3(BJ)/def2-SVP`) | $\Delta E_\mathrm{elec}$ (kJ/mol) | $\Delta_r H^\circ_{298}$ (kJ/mol) | Error vs. NIST ($-166.70$) | Rel. Error (%) | Diagnostic Note |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **`ωB97M-V / def2-TZVP`** *(VV10 nonlocal)* | $-198.36$ | **$-178.52$** | **$-11.82$** | **$-7.09\%$** | Best PySCF functional; matches MACE-OFF23 ($-173.35$) |
-| **`B3LYP-D3(BJ) / def2-TZVP`** | $-168.94$ | **$-149.10$** | **$+17.60$** | **$+10.56\%$** | D3(BJ) corrects $+22.9\text{ kJ/mol}$ of bare B3LYP error |
-| `ωB97X (bare 2008) / def2-TZVP` | $-207.44$ | $-187.60$ | $-20.90$ | $-12.54\%$ | Bare 2008 functional already overbinds cycloaddition |
-| `ωB97X-D (XC) + D3(BJ) / def2-TZVP` | $-211.09$ | $-191.26$ | $-24.56$ | $-14.73\%$ | Range-separated hybrid + empirical D3(BJ) |
-| `ωB97X-V / def2-TZVP` *(VV10 nonlocal)* | $-215.68$ | $-195.85$ | $-29.15$ | $-17.48\%$ | Known $\omega$B97X-V overbinding of $[4+2]$ rings |
-| `PBE0-D3(BJ) / def2-TZVP` | $-219.66$ | $-199.83$ | $-33.13$ | $-19.87\%$ | Global hybrid GGA + D3(BJ) |
-| `ωB97X + D3(BJ) / def2-TZVP` | $-230.09$ | $-210.25$ | $-43.55$ | $-26.13\%$ | Double-counts medium-range dispersion on bare 2008 `ωB97X` |
-| `B3LYP (bare) / def2-TZVP` | $-146.05$ | $-126.21$ | $+40.49$ | $+24.29\%$ | Severe underbinding without dispersion |
-| `ωB97X + D3(BJ) / def2-SVP` *(opt/freq basis)* | $-260.57$ | $-240.74$ | $-74.04$ | $-44.41\%$ | Adds $-30.5\text{ kJ/mol}$ double-zeta BSSE/BSIE |
-| **NIST Experimental Reference** | — | **$-166.70$** | $0.00$ | $0.00\%$ | — |
+| PySCF Functional & Basis (`// ωB97X+D3(BJ)/def2-SVP`) | VV10 Active? | $\Delta E_\mathrm{D3}$ (kJ/mol) | $\Delta E_\mathrm{elec}$ (kJ/mol) | $\Delta_r H^\circ_{298}$ (kJ/mol) | Error vs. NIST (`-166.70`) | Rel. Error (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`ωB97M-D3(BJ) / def2-QZVP`** | **No (verified)** | $-19.21$ | $-190.71$ | **$-170.87$** | **$-4.17$** | **$-2.50\%$** |
+| **`ωB97M-D3(BJ) / def2-TZVP`** | **No (verified)** | $-19.21$ | $-192.47$ | **$-172.63$** | **$-5.93$** | **$-3.56\%$** |
+| `ωB97M-V / def2-TZVP` | Yes ($-25.11$) | $0.00$ | $-198.36$ | $-178.52$ | $-11.82$ | $-7.09\%$ |
+| `ωB97M (no disp) / def2-TZVP` | No | $0.00$ | $-173.25$ | $-153.42$ | $+13.28$ | $+7.97\%$ |
+| `B3LYP-D3(BJ) / def2-TZVP` | No | $-22.89$ | $-168.94$ | $-149.10$ | $+17.60$ | $+10.56\%$ |
+| `B3LYP (bare) / def2-TZVP` | No | $0.00$ | $-146.05$ | $-126.21$ | $+40.49$ | $+24.29\%$ |
+| `ωB97X (2008 bare) / def2-TZVP` | No | $0.00$ | $-207.44$ | $-187.60$ | $-20.90$ | $-12.54\%$ |
+| `ωB97X-D3(BJ) (XC=wb97x_v) / def2-TZVP` | No (verified) | $-22.68$ | $-213.41$ | $-193.58$ | $-26.88$ | $-16.12\%$ |
+| `ωB97X-V / def2-TZVP` | Yes | $0.00$ | $-215.68$ | $-195.85$ | $-29.15$ | $-17.48\%$ |
+| `PBE0-D3(BJ) / def2-TZVP` | No | $-12.15$ | $-219.66$ | $-199.83$ | $-33.13$ | $-19.87\%$ |
+| `ωB97X (2008) + D3(BJ) / def2-TZVP` | No | $-22.68$ | $-230.11$ | $-210.27$ | $-43.57$ | $-26.14\%$ |
+| `ωB97M-D3(BJ) / def2-SVP` | No (verified) | $-19.21$ | $-223.91$ | $-204.07$ | $-37.37$ | $-22.42\%$ |
+| `ωB97X (2008) + D3(BJ) / def2-SVP` *(opt/freq)* | No | $-22.68$ | $-260.57$ | $-240.74$ | $-74.04$ | $-44.41\%$ |
+| **NIST Experimental Reference** | — | — | — | **$-166.70$** | $0.00$ | $0.00\%$ |
+
+### 6.3 Quantitative SVP $\to$ TZVP $\to$ QZVP Basis-Set & BSSE Decomposition
+
+| Basis Transition / Term | `ωB97M-D3(BJ)` (kJ/mol) | `ωB97X (2008) + D3(BJ)` (kJ/mol) | Interpretation |
+| :--- | :---: | :---: | :--- |
+| Total `def2-SVP → def2-TZVP` shift | $+31.44$ | $+30.46$ | Combined BSIE + BSSE reduction |
+| Fragment Boys–Bernardi BSSE at `def2-SVP` | — | $-12.27$ (`C4H6`: $-5.52$, `C2H4`: $-6.74$) | Adduct-geometry UKS triplet fragment ghost test |
+| Fragment Boys–Bernardi BSSE at `def2-TZVP` | — | $-3.04$ (`C4H6`: $-1.41$, `C2H4`: $-1.63$) | BSSE drops by $+9.22\text{ kJ/mol}$ ($\approx 30\%$ of shift) |
+| Estimated intrinsic BSIE (`SVP → TZVP`) | — | $+21.24$ ($\approx 70\%$ of shift) | Majority of SVP–TZVP shift is intrinsic basis incompleteness |
+| Residual `def2-TZVP → def2-QZVP` shift | $+1.76$ | $+1.68$ | Confirms `def2-TZVP` is within $< 2\text{ kJ/mol}$ of CBS |
 
 ---
 
@@ -118,31 +125,27 @@ All 12 stationary points (4 species $\times$ 3 methods) converged tightly ($f_\m
 
 ![Diels-Alder Reaction Enthalpy Comparisons](figures/diels_alder_comparison.png)
 
-*Figure 1: (Left) Challenge 04a — 1,3-butadiene + acrylonitrile $\to$ 4-cyanocyclohexene across MACE-OFF23, MOPAC PM7, and GFN2-xTB vs. NIST/Pedley ($-170.1\text{ kJ/mol}$). (Right) Challenge 04b — 1,3-butadiene + ethene $\to$ cyclohexene comparing PySCF DFT levels (`ωB97M-V/def2-TZVP`, `B3LYP-D3(BJ)/def2-TZVP`, `ωB97X-D3/def2-TZVP`, `ωB97X-D3/def2-SVP`) with official course MACE-OFF23/MOPAC results and NIST ($-166.7\text{ kJ/mol}$).*
+*Figure 1: (Left) Challenge 04a reaction enthalpy across MACE-OFF23, MOPAC PM7, and GFN2-xTB vs. course reference ($-170.1\text{ kJ/mol}$). (Right) Challenge 04b PySCF clean functional/basis comparison (`VV10=OFF` verified for all D3(BJ) methods) vs. NIST ($-166.7\text{ kJ/mol}$).*
 
 ---
 
 ## 8. Validation Against Appropriate References
 
-1. **Challenge 04a:** `MACE-OFF23 (medium)` achieves **$-175.36\text{ kJ/mol}$** (`eq`) and **$-174.87\text{ kJ/mol}$** (Boltzmann-weighted), landing within **$-4.77\text{ to }-5.26\text{ kJ/mol}$ ($-2.8\text{ to }-3.1\%$)** of the NIST/Pedley experimental benchmark ($-170.1 \pm 2.4\text{ kJ/mol}$ combined uncertainty). Furthermore, comparing Challenge 04a ($-175.36$) against the parent reaction ($-173.35$), `MACE-OFF23` predicts a cyano substituent shift of **$-2.01\text{ kJ/mol}$**, closely tracking the experimental shift of **$-3.40\text{ kJ/mol}$**! `MOPAC PM7` ($-181.58\text{ kJ/mol}$, $-6.75\%$) is a strong runner-up, while `GFN2-xTB` ($-256.42\text{ kJ/mol}$, $-50.74\%$) displays the same minimal-basis $\pi \to \sigma$ overbinding seen in the parent reaction ($-259.99\text{ kJ/mol}$, $-56.0\%$).
-2. **Challenge 04b (`PySCF`):** Our systematic basis-set and functional diagnosis demonstrates why double-zeta `def2-SVP` (`-240.74 kJ/mol`) should NEVER be trusted for associative reaction energies without a triple-zeta (`def2-TZVP`) single-point refinement ($+30.48\text{ kJ/mol}$ BSSE/BSIE shift!), and why adding empirical D3(BJ) onto the non-dispersion-fit 2008 `ωB97X` functional double-counts medium-range dispersion ($-22.68\text{ kJ/mol}$). Moving to the proper range-separated hybrid meta-GGA **`ωB97M-V/def2-TZVP`** yields **$-178.52\text{ kJ/mol}$** (within **$-11.82\text{ kJ/mol}$ / $-7.09\%$** of NIST), bridging directly to `MACE-OFF23`'s $-173.35\text{ kJ/mol}$ (trained at `ωB97M-D3(BJ)/def2-TZVPPD`).
+- **Challenge 04a:** `MACE-OFF23` ($-175.36\text{ kJ/mol}$ `eq`, $-174.87\text{ kJ/mol}$ Boltzmann) and `MOPAC PM7` ($-181.58\text{ kJ/mol}$) align well with the $-170.1\text{ kJ/mol}$ course reference; `GFN2-xTB` ($-256.42\text{ kJ/mol}$, $-50.7\%$) exhibits the same minimal-basis $\pi \to \sigma$ overbinding observed for the parent reaction.
+- **Challenge 04b (`PySCF`):** True `ωB97M-D3(BJ)/def2-TZVP` (`VV10=OFF`) gives **$-172.63\text{ kJ/mol}$** ($-5.93\text{ kJ/mol}$ vs NIST), matching `MACE-OFF23` ($-173.35\text{ kJ/mol}$, trained at `ωB97M-D3(BJ)/def2-TZVPPD`) to within $0.72\text{ kJ/mol}$! Extending to `def2-QZVP` yields **$-170.87\text{ kJ/mol}$** ($-4.17\text{ kJ/mol}$, $-2.50\%$). Conversely, pairing empirical D3(BJ) with the 2008 non-dispersion-fit `ωB97X` XC functional overbinds by $-43.57\text{ kJ/mol}$ at `def2-TZVP` ($-74.04\text{ kJ/mol}$ at `def2-SVP`), and our quantitative BSSE/QZVP analysis proves that $\sim 70\%$ ($+21.2\text{ kJ/mol}$) of the `def2-SVP → def2-TZVP` shift is intrinsic BSIE while $\sim 30\%$ ($+9.2\text{ kJ/mol}$) is fragment BSSE.
 
 ---
 
 ## 9. Discussion of Uncertainties and Limitations
 
-- **Experimental Uncertainty:** Propagating NIST/Pedley standard errors on $\Delta_f H^\circ$ ($\pm 0.8$, $\pm 1.7$, $\pm 1.5\text{ kJ/mol}$) gives $\pm 2.4\text{ kJ/mol}$ experimental uncertainty on Challenge 04a.
-- **Conformer Population & Ring Inversion:** 4-Cyanocyclohexene undergoes rapid ring inversion between `eq` and `ax` half-chairs ($\Delta G^\circ_{298} = +1.84\text{ kJ/mol}$ in MACE-OFF23 $\Rightarrow 67.8\%\text{ eq} / 32.2\%\text{ ax}$). Including the Boltzmann ensemble average shifts $\Delta_r H^\circ_{298}$ by $+0.49\text{ kJ/mol}$ closer to experiment.
-- **PySCF `HYB_MGGA_XC_WB97M_V` Implicit VV10 Note:** In PySCF 2.15.1, LibXC's `wb97m_v` automatically enables VV10 nonlocal correlation (`do_nlc() = True`); adding `dftd3` on top of `HYB_MGGA_XC_WB97M_V` without disabling `nlc` double-counts dispersion ($-197.74$ vs $-178.52\text{ kJ/mol}$). Using `ωB97M-V` with its native VV10 avoids this pitfall completely.
+- **Single-Point Frequencies:** All `def2-TZVP` and `def2-QZVP` enthalpies reuse harmonic ZPE and thermal enthalpy corrections from `def2-SVP` (a standard composite protocol; basis-set impact on $\Delta\mathrm{ZPE}$ for closed-shell hydrocarbons is typically $< 1\text{–}2\text{ kJ/mol}$).
+- **4-Cyanocyclohexene Experimental Reference:** As noted in Section 1, the $-170.1\text{ kJ/mol}$ benchmark comes from the instructor's README and could not be independently verified in the NIST Chemistry WebBook.
+- **Conformer Scope:** Only half-chair `eq` and `ax` minima were evaluated for 4-cyanocyclohexene; boat conformers lie substantially higher in energy and contribute negligibly at $298.15\text{ K}$.
 
 ---
 
 ## 10. Conclusions
 
-Both parts of Challenge 04 were executed and validated rigorously:
-- **Challenge 04a:** `MACE-OFF23` ($-175.36\text{ kJ/mol}$ `eq`, $-174.87\text{ kJ/mol}$ Boltzmann; $-3.1\%$ error) and `MOPAC PM7` ($-181.58\text{ kJ/mol}$; $-6.8\%$ error) accurately reproduce the NIST/Pedley reaction enthalpy ($-170.1\text{ kJ/mol}$) and equatorial conformer preference, whereas `GFN2-xTB` ($-256.42\text{ kJ/mol}$) exhibits severe minimal-basis $\pi \to \sigma$ overbinding.
-- **Challenge 04b:** All-electron `PySCF` optimization and harmonic frequency analysis (`n_imag = 0`) followed by `def2-TZVP` functional benchmarking showed a $+30.5\text{ kJ/mol}$ `def2-SVP → def2-TZVP` basis-set correction and achieved **$-178.52\text{ kJ/mol}$** (`-7.09%`) at `ωB97M-V/def2-TZVP` and **$-149.10\text{ kJ/mol}$** (`+10.56%`) at `B3LYP-D3(BJ)/def2-TZVP` versus NIST ($-166.70\text{ kJ/mol}$).
+Both Challenge 04a and Challenge 04b passed full verification (`n_imag = 0` for all 15 optimized species). `MACE-OFF23` ($-175.36\text{ kJ/mol}$) and `MOPAC PM7` ($-181.58\text{ kJ/mol}$) perform well on Challenge 04a, while our audited `PySCF` protocol on Challenge 04b achieves $-172.63\text{ kJ/mol}$ (`def2-TZVP`) and $-170.87\text{ kJ/mol}$ (`def2-QZVP`) at true `ωB97M-D3(BJ)` (`VV10=OFF`) while quantitatively separating BSSE ($+9.2\text{ kJ/mol}$) from intrinsic BSIE ($+21.2\text{ kJ/mol}$).
 
----
-
-*Academic Integrity Disclosure:* An AI assistant assisted with conformer geometry construction, PySCF functional diagnostics, visualization, and documentation; every optimization, frequency calculation, and single-point DFT evaluation was genuinely executed on the participant's workstation.
+*AI Assistance Disclosure:* An AI assistant assisted with conformer setup, LibXC/VV10/BSSE audit scripting, visualization, and documentation; all calculations were executed locally.

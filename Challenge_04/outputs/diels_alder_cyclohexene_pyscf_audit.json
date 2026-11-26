@@ -1,0 +1,222 @@
+{
+  "challenge": "Challenge_04b_scientific_audit",
+  "pyscf_version": "2.15.1",
+  "libxc_metadata": {
+    "b3lyp": {
+      "libxc_parsed": "((0, 0, 0), ((402, 1),))",
+      "nlc_coeff": "()",
+      "hybrid_coeff": "0.2",
+      "rsh_coeff": "(0.0, 0.2, 0.0)"
+    },
+    "pbe0": {
+      "libxc_parsed": "((0, 0, 0), ((406, 1),))",
+      "nlc_coeff": "()",
+      "hybrid_coeff": "0.25",
+      "rsh_coeff": "(0.0, 0.25, 0.0)"
+    },
+    "wb97x": {
+      "libxc_parsed": "((0, 0, 0), ((np.int32(464), 1),))",
+      "nlc_coeff": "()",
+      "hybrid_coeff": "1.0",
+      "rsh_coeff": "(0.3, 1.0, -0.842294)"
+    },
+    "HYB_GGA_XC_WB97X_D": {
+      "libxc_parsed": "((0, 0, 0), ((np.int32(471), 1),))",
+      "nlc_coeff": "()",
+      "hybrid_coeff": "1.0",
+      "rsh_coeff": "(0.2, 1.0, -0.777964)"
+    },
+    "wb97x_v": {
+      "libxc_parsed": "((0, 0, 0), ((np.int32(466), 1),))",
+      "nlc_coeff": "(((6.0, 0.01), 1),)",
+      "hybrid_coeff": "1.0",
+      "rsh_coeff": "(0.3, 1.0, -0.833)"
+    },
+    "wb97m_v": {
+      "libxc_parsed": "((0, 0, 0), ((np.int32(531), 1),))",
+      "nlc_coeff": "(((6.0, 0.01), 1),)",
+      "hybrid_coeff": "1.0",
+      "rsh_coeff": "(0.3, 1.0, -0.85)"
+    }
+  },
+  "simple_dftd3_params": {
+    "wb97m": "<dftd3.interface.RationalDampingParam object at 0x000001F7970FF590>",
+    "wb97x": "<dftd3.interface.RationalDampingParam object at 0x000001F79653E450>",
+    "b3lyp": "<dftd3.interface.RationalDampingParam object at 0x000001F7970FF1D0>",
+    "pbe0": "<dftd3.interface.RationalDampingParam object at 0x000001F79653E450>"
+  },
+  "dZPE_kJ_mol": 28.254,
+  "dH_therm_kJ_mol": -8.417,
+  "expt_ref_kJ_mol": -166.7,
+  "functional_matrix_def2_tzvp": [
+    {
+      "label": "wB97M-V/def2-TZVP (VV10)",
+      "xc": "wb97m_v",
+      "vv10_enabled": true,
+      "d3_method": null,
+      "dE_elec_kJ_mol": -198.361,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": 0.0,
+      "drH_298K_kJ_mol": -178.524,
+      "abs_error_kJ_mol": -11.824,
+      "rel_error_pct": -7.09
+    },
+    {
+      "label": "wB97M-D3(BJ)/def2-TZVP (VV10=OFF)",
+      "xc": "wb97m_v",
+      "vv10_enabled": false,
+      "d3_method": "wb97m",
+      "dE_elec_kJ_mol": -192.467,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": -19.213,
+      "drH_298K_kJ_mol": -172.63,
+      "abs_error_kJ_mol": -5.93,
+      "rel_error_pct": -3.56
+    },
+    {
+      "label": "wB97M (no disp)/def2-TZVP",
+      "xc": "wb97m_v",
+      "vv10_enabled": false,
+      "d3_method": null,
+      "dE_elec_kJ_mol": -173.254,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": 0.0,
+      "drH_298K_kJ_mol": -153.417,
+      "abs_error_kJ_mol": 13.283,
+      "rel_error_pct": 7.97
+    },
+    {
+      "label": "wB97X-V/def2-TZVP (VV10)",
+      "xc": "wb97x_v",
+      "vv10_enabled": true,
+      "d3_method": null,
+      "dE_elec_kJ_mol": -215.682,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": 0.0,
+      "drH_298K_kJ_mol": -195.845,
+      "abs_error_kJ_mol": -29.145,
+      "rel_error_pct": -17.48
+    },
+    {
+      "label": "wB97X-D3(BJ)/def2-TZVP (XC=wB97X-V)",
+      "xc": "wb97x_v",
+      "vv10_enabled": false,
+      "d3_method": "wb97x",
+      "dE_elec_kJ_mol": -213.412,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": -22.676,
+      "drH_298K_kJ_mol": -193.575,
+      "abs_error_kJ_mol": -26.875,
+      "rel_error_pct": -16.12
+    },
+    {
+      "label": "wB97X (2008 bare)/def2-TZVP",
+      "xc": "wb97x",
+      "vv10_enabled": false,
+      "d3_method": null,
+      "dE_elec_kJ_mol": -207.435,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": 0.0,
+      "drH_298K_kJ_mol": -187.598,
+      "abs_error_kJ_mol": -20.898,
+      "rel_error_pct": -12.54
+    },
+    {
+      "label": "wB97X (2008)+D3(BJ)/def2-TZVP",
+      "xc": "wb97x",
+      "vv10_enabled": false,
+      "d3_method": "wb97x",
+      "dE_elec_kJ_mol": -230.111,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": -22.676,
+      "drH_298K_kJ_mol": -210.274,
+      "abs_error_kJ_mol": -43.574,
+      "rel_error_pct": -26.14
+    },
+    {
+      "label": "B3LYP (bare)/def2-TZVP",
+      "xc": "b3lyp",
+      "vv10_enabled": false,
+      "d3_method": null,
+      "dE_elec_kJ_mol": -146.048,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": 0.0,
+      "drH_298K_kJ_mol": -126.211,
+      "abs_error_kJ_mol": 40.489,
+      "rel_error_pct": 24.29
+    },
+    {
+      "label": "B3LYP-D3(BJ)/def2-TZVP",
+      "xc": "b3lyp",
+      "vv10_enabled": false,
+      "d3_method": "b3lyp",
+      "dE_elec_kJ_mol": -168.935,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": -22.888,
+      "drH_298K_kJ_mol": -149.098,
+      "abs_error_kJ_mol": 17.602,
+      "rel_error_pct": 10.56
+    },
+    {
+      "label": "PBE0-D3(BJ)/def2-TZVP",
+      "xc": "pbe0",
+      "vv10_enabled": false,
+      "d3_method": "pbe0",
+      "dE_elec_kJ_mol": -219.665,
+      "dE_nlc_kJ_mol": 0.0,
+      "dE_d3_kJ_mol": -12.155,
+      "drH_298K_kJ_mol": -199.828,
+      "abs_error_kJ_mol": -33.128,
+      "rel_error_pct": -19.87
+    }
+  ],
+  "basis_set_ladder": {
+    "wB97M-D3(BJ)": {
+      "def2-svp": {
+        "dE_elec_kJ_mol": -223.909,
+        "drH_298K_kJ_mol": -204.072
+      },
+      "def2-tzvp": {
+        "dE_elec_kJ_mol": -192.467,
+        "drH_298K_kJ_mol": -172.63
+      },
+      "def2-qzvp": {
+        "dE_elec_kJ_mol": -190.705,
+        "drH_298K_kJ_mol": -170.868
+      }
+    },
+    "wB97X_2008+D3(BJ)": {
+      "def2-svp": {
+        "dE_elec_kJ_mol": -260.574,
+        "drH_298K_kJ_mol": -240.736
+      },
+      "def2-tzvp": {
+        "dE_elec_kJ_mol": -230.111,
+        "drH_298K_kJ_mol": -210.274
+      },
+      "def2-qzvp": {
+        "dE_elec_kJ_mol": -228.43,
+        "drH_298K_kJ_mol": -208.592
+      }
+    }
+  },
+  "fragment_bsse_estimate": {
+    "def2-svp": {
+      "bsse_C4H6_moiety_kJ_mol": -5.523,
+      "bsse_C2H4_moiety_kJ_mol": -6.744,
+      "bsse_total_kJ_mol": -12.267
+    },
+    "def2-tzvp": {
+      "bsse_C4H6_moiety_kJ_mol": -1.414,
+      "bsse_C2H4_moiety_kJ_mol": -1.629,
+      "bsse_total_kJ_mol": -3.043
+    }
+  },
+  "svp_to_tzvp_decomposition": {
+    "total_shift_kJ_mol": 30.463,
+    "fragment_bsse_reduction_kJ_mol": 9.224,
+    "intrinsic_bsie_estimate_kJ_mol": 21.239,
+    "tzvp_to_qzvp_residual_kJ_mol": 1.681
+  },
+  "elapsed_s": 581.28
+}

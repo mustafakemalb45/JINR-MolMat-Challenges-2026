@@ -1,0 +1,20 @@
+{
+  "run_name": "audit_eq4000_prod16000_gamma0001",
+  "seed": 999,
+  "equil_ps": 2.0,
+  "prod_ps": 8.0,
+  "friction_inv_fs": 0.001,
+  "elapsed_s": 897.48,
+  "T_mean_K": 325.683,
+  "T_std_K": 61.345,
+  "E_pot_first4ps_eV": -66607.814,
+  "E_pot_last4ps_eV": -66609.1203,
+  "E_pot_drift_eV": -1.3063,
+  "r1_A": 2.82,
+  "g1": 2.543,
+  "n_coord_OO_330A": 4.344,
+  "D_mo_1_to_4ps_1e-5_cm2_s": 1.564,
+  "D_mo_yh_est_1e-5_cm2_s": 2.304,
+  "diffusive_exponent_alpha_1_to_4ps": 0.579,
+  "msd_at_4ps_A2": 5.2667
+}
