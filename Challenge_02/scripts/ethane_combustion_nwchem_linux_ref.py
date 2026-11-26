@@ -59,16 +59,21 @@ for name, (geom, sym, is_triplet) in specs.items():
     if vib_dir.exists():
         shutil.rmtree(vib_dir)
     atoms.calc = make_nwchem_calc(f"nwchem_vib_{name}", is_triplet=is_triplet)
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+    from ase.units import invcm
+    from hessian_eckart import analyze_hessian_eckart
+
     vib = Vibrations(atoms, name=str(vib_dir), delta=0.01)
     vib.run()
-    vib_energies = vib.get_energies()
+    H_cart = vib.get_vibrations().get_hessian_2d()
     vib.clean()
     if vib_dir.exists():
         shutil.rmtree(vib_dir)
 
-    n_tr = 5 if geom == "linear" else 6
-    internal = vib_energies[n_tr:]
-    zpe = 0.5 * sum(e.real for e in internal)
+    eck = analyze_hessian_eckart(atoms, H_cart)
+    internal = [f * invcm for f in eck["internal_projected_frequencies_cm1"] if f > 0.0]
+    zpe = 0.5 * sum(internal)
     thermo = IdealGasThermo(
         vib_energies=internal, potentialenergy=e_opt, atoms=atoms,
         geometry=geom, symmetrynumber=sym, spin=1 if is_triplet else 0,

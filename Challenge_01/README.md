@@ -2,7 +2,8 @@
 
 **Participant:** Mustafa Kemal Ballıöz (Ege University, Institute of Nuclear Sciences, Türkiye)  
 **School:** JINR BLTP One-Day Hybrid School on Molecular and Materials Modeling (20 November 2026)  
-**Instructors:** Miroslav Iliaš & Dipayan Sen
+**Instructors:** Miroslav Iliaš & Dipayan Sen  
+**Completion Status:** `PARTIALLY COMPLETED — NWChem BLOCKED` *(All native Windows backends verified and passing; mandatory `NWChem` check and optional `Quantum ESPRESSO` / `ALIGNN` / `DGL` are `BLOCKED` on native `win-64` without WSL2. `PySCF` is verified as an additional native DFT backend, not as evidence of `NWChem` execution.)*
 
 ---
 
@@ -41,7 +42,7 @@ To preserve native Windows 11 portability without modifying the global `PATH`, i
 | **MOPAC** | `23.2.5` (`conda-forge` `win-64`) | `qm_backends` | Ch. 01–05 | **PASS** | Both ASE calculator and standalone `.mop` verified |
 | **xTB / `xtb-python`** | `6.7.1` / `22.1` (`conda-forge` `win-64`) | `qm_backends` | Ch. 02–05 | **PASS** | Native Windows binary & Python bindings verified |
 | **PySCF + `simple-dftd3` / `dftd4`** | `2.15.1` / `1.4.0` / `4.2.0` (`conda-forge` `win-64`) | `qm_backends` | Ch. 02, 04b | **PASS** | All-electron DFT & D3(BJ) verified natively |
-| **NWChem** | Linux/MPI only (no `win-64` binary) | — | Ch. 01, 02 | **BLOCKED** | No official native Windows or `conda-forge win-64` package; WSL2 prohibited. Linux/WSL2 script preserved; identical DFT theory verified via `PySCF` |
+| **NWChem** | Linux/MPI only (no `win-64` binary) | — | Ch. 01, 02 (required) | **BLOCKED** | No official native Windows or `conda-forge win-64` package; WSL2 prohibited. Linux/WSL2 script preserved; `PySCF` is an additional native DFT backend, not a substitute for `NWChem` |
 | **Quantum ESPRESSO (`pw.x`)** | Linux/MPI only (no `conda-forge win-64`) | — | Optional (Ex. 01) | **BLOCKED** | Not required by Challenges 02–06; no `conda-forge win-64` build |
 | **ALIGNN / DGL** | `alignn 2026.11.2`, `dgl 2.2.1` | — | Optional (Ex. 01) | **BLOCKED** | Not required by Challenges 02–06; syllabus wheel URL `data.dgl.ai` fails DNS resolution and PyPI `dgl 2.2.1` targets older PyTorch ABIs incompatible with `PyTorch 2.11+cu128` (`sm_120`) |
 
@@ -49,17 +50,17 @@ To preserve native Windows 11 portability without modifying the global `PATH`, i
 
 ## 5. Execution Instructions
 
-Set `$EnvRoot` to your portable installation root (e.g. `D:\JINR-MolMat-2026`):
+Set `$EnvRoot` to your Conda environments directory (or activate `molmatmodel` and `qm_backends` directly):
 
 ```powershell
-$EnvRoot = "D:\JINR-MolMat-2026"
+$EnvRoot = "<PATH_TO_CONDA_ENVS>"
 
 # 1. Verify MLIP / Blackwell GPU environment
 $env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
-& "$EnvRoot\envs\molmatmodel\python.exe" Challenge_01\scripts\check_mlip_gpu.py
+& "$EnvRoot\molmatmodel\python.exe" Challenge_01\scripts\check_mlip_gpu.py
 
 # 2. Verify native Windows QM backends (MOPAC, xTB, PySCF, DFT-D3)
-$qm = "$EnvRoot\envs\qm_backends"
+$qm = "$EnvRoot\qm_backends"
 $env:PATH = "$qm\Library\bin;$qm\Scripts;$qm;$env:PATH"
 & "$qm\python.exe" Challenge_01\scripts\check_qm_backends.py
 ```
@@ -103,7 +104,7 @@ Quantitative verification tables are provided in Sections 4 and 6; raw machine-r
 
 ## 9. Discussion of Uncertainties and Limitations
 
-- **Unresolved Linux-Only / ABI-Incompatible Backends:** `NWChem` (explicitly listed in Challenge 01 & 02), optional `Quantum ESPRESSO (pw.x)`, and optional `ALIGNN/DGL` are **BLOCKED** under the strict native-Windows portable constraint (no WSL2 installation, no global system changes). Third-party Cygwin-wrapped distributions (e.g., Winmostar's `CygwinWM` NWChem) are non-standard and excluded from conda-forge; therefore NWChem is classified honestly as `BLOCKED` and Challenge 01 overall is classified as **PASS WITH LIMITATIONS**.
+- **Unresolved Linux-Only / ABI-Incompatible Backends:** `NWChem` (explicitly required by Challenges 01 and 02), optional `Quantum ESPRESSO (pw.x)`, and optional `ALIGNN/DGL` are **BLOCKED** under the strict native-Windows portable constraint (no WSL2 installation, no global system changes). Third-party Cygwin-wrapped distributions (e.g., Winmostar's `CygwinWM` NWChem) are non-standard and excluded from conda-forge. Because `NWChem` is explicitly required by Challenge 01, this challenge is classified as **PARTIALLY COMPLETED — NWChem BLOCKED** (`PySCF` is verified as an additional native backend, not as proof of `NWChem` execution).
 
 ---
 

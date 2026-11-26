@@ -29,8 +29,8 @@ Hydrogenation of propene converts one $\mathrm{C=C}$ $\pi$ bond and one $\mathrm
 ## 3. Computational Methodology
 
 All three required backends (`MACE-OFF23 medium`, `MOPAC PM7`, `GFN2-xTB`) were adapted from `exercise_03`:
-- **Species & Conformer Verification:** $\mathrm{H_2}$ (linear, $D_{\infty h}$, $\sigma=2$), $\mathrm{C_3H_6}$ (`C3H6_Cs`, $C_s$ eclipsed-methyl global minimum of propene, $\sigma=1$), $\mathrm{C_3H_8}$ (`C3H8`, all-staggered $C_{2v}$ global minimum of propane, $\sigma=2$). All closed-shell singlets; atom conservation verified ($3\text{ C}, 8\text{ H}$).
-- **Optimization & Vibrations:** ASE `BFGS` (`fmax = 5e-4 eV/Å`) + harmonic `ASE Vibrations` ($\delta = 0.01\text{ \AA}$). Every species converged to a verified minimum with $n_\mathrm{imag} = 0$ (local minimum verified; also the known global minimum conformer for each molecule).
+- **Species & Conformer Verification:** $\mathrm{H_2}$ (linear, $D_{\infty h}$, $\sigma=2$), $\mathrm{C_3H_6}$ (`C3H6_Cs`, $C_s$ propene, $\sigma=1$), $\mathrm{C_3H_8}$ (`C3H8`, staggered $C_{2v}$ propane, $\sigma=2$). All closed-shell singlets; atom conservation verified ($3\text{ C}, 8\text{ H}$).
+- **Optimization & Eckart-Projected Vibrations:** ASE `BFGS` (`fmax = 5e-4 eV/Å`) followed by harmonic Hessian analysis. All 9 species-method combinations were revalidated via analytical Eckart translational/rotational mass-weighted Hessian projection (`../eckart_hessian_revalidation_all40.json`, using `xtb 6.7.1 CLI --hess` for GFN2-xTB), confirming $n_\mathrm{imag} = 0$ internal vibrational modes.
 - **Thermochemistry:** `ASE IdealGasThermo` at $298.15\text{ K}$ for `MACE-OFF23` and `GFN2-xTB`; direct `FINAL HEAT OF FORMATION` at $298.15\text{ K}$ for `MOPAC PM7` (reporting both raw PM7 $\Delta_f H^\circ(\mathrm{H_2})$ and elemental reference $\Delta_f H^\circ(\mathrm{H_2}) \equiv 0.00\text{ kJ/mol}$).
 
 ---
@@ -48,16 +48,16 @@ All three required backends (`MACE-OFF23 medium`, `MOPAC PM7`, `GFN2-xTB`) were 
 ## 5. Execution Instructions
 
 ```powershell
-$EnvRoot = "D:\JINR-MolMat-2026"
+$EnvRoot = "<PATH_TO_CONDA_ENVS>"
 $env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
-& "$EnvRoot\envs\molmatmodel\python.exe" Challenge_03\scripts\propene_hydrogenation_mace.py
+& "$EnvRoot\molmatmodel\python.exe" Challenge_03\scripts\propene_hydrogenation_mace.py
 
-$qm = "$EnvRoot\envs\qm_backends"
+$qm = "$EnvRoot\qm_backends"
 $env:PATH = "$qm\Library\bin;$qm\Scripts;$qm;$env:PATH"
 & "$qm\python.exe" Challenge_03\scripts\propene_hydrogenation_mopac.py
 & "$qm\python.exe" Challenge_03\scripts\propene_hydrogenation_xtb.py
 
-& "$EnvRoot\envs\molmatmodel\python.exe" Challenge_03\scripts\plot_challenge03.py
+& "$EnvRoot\molmatmodel\python.exe" Challenge_03\scripts\plot_challenge03.py
 ```
 
 ---

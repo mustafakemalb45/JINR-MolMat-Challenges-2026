@@ -42,7 +42,9 @@ Following `exercise_06/md_liquid_water_mace.py`, the four official simulations w
 - **Supplemental Audit Run (`scripts/run_water_md_audit_supplemental.py`):** 4,000 steps ($2.00\text{ ps}$) equilibration + 16,000 steps ($8.00\text{ ps}$) production at $10\times$ weaker Langevin friction ($\gamma = 0.001\text{ fs}^{-1}$, $\tau = 1.0\text{ ps}$, `seed = 999`), starting from the same un-minimized cubic lattice to test whether extending equilibration with weaker friction suffices without energy minimization.
 - **Observables Extracted:**
   1. Instantaneous $T(t)$, $E_\mathrm{pot}(t)$, $E_\mathrm{kin}(t)$ (`outputs/*_thermo.csv`).
-  2. Partial RDFs $g_\mathrm{OO}(r)$, $g_\mathrm{OH}(r)$, $g_\mathrm{HH}(r)$ (`rmax = 4.80 Å`, 120 bins, standard spherical-shell normalization verified by $g_{\mathrm{OO}}(r \ge 4.2\text{ \AA}) \approx 1.00\text{–}1.04$), $r_1$, $g_\mathrm{OO}(r_1)$, and $n_\mathrm{OO}(r \le 3.30\text{ \AA})$.
+  2. Partial RDFs $g_\mathrm{OO}(r)$, $g_\mathrm{OH}(r)$, $g_\mathrm{HH}(r)$ (`rmax = 4.80 Å`, 120 bins, standard spherical-shell normalization verified by $g_{\mathrm{OO}}(r \ge 4.2\text{ \AA}) \approx 1.00\text{–}1.04$), peak position $r_1$, peak height $g_\mathrm{OO}(r_1)$, and **two explicitly distinguished first-shell coordination numbers**:
+     - `n_coord_OO_r330A`: integrated to the fixed experimental benchmark cutoff $r \le 3.30\text{ \AA}$.
+     - `n_coord_OO_rmin1`: integrated to each trajectory's dynamic first minimum $r \le r_{\min,1}$ ($3.42\text{–}3.82\text{ \AA}$).
   3. Periodic-unwrapped oxygen MSD (`max_O_step <= 0.097 Å` per 5 fs frame, confirming exact minimum-image unwrapping without wrapping artifacts), yielding single-origin $D_\mathrm{single}$ ($t \ge 0.50\text{ ps}$), multi-origin $D_\mathrm{MO}$ ($0.40\text{ ps} \le \Delta t \le t_\mathrm{prod}/2$), log-log diffusive exponent $\alpha_\mathrm{MO}$, and Yeh–Hummer-estimated $D_\mathrm{MO} + \Delta D_\mathrm{YH,est}$.
 
 ---
@@ -61,11 +63,12 @@ Following `exercise_06/md_liquid_water_mace.py`, the four official simulations w
 ## 5. Execution Instructions
 
 ```powershell
+$EnvRoot = "<PATH_TO_CONDA_ENVS>"
 $env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
-D:\JINR-MolMat-2026\envs\molmatmodel\python.exe Challenge_06\scripts\run_water_md_challenge.py --mode all
-D:\JINR-MolMat-2026\envs\molmatmodel\python.exe Challenge_06\scripts\plot_challenge06.py
+& "$EnvRoot\molmatmodel\python.exe" Challenge_06\scripts\run_water_md_challenge.py --mode all
+& "$EnvRoot\molmatmodel\python.exe" Challenge_06\scripts\plot_challenge06.py
 # Optional supplemental audit diagnostic (2.0 ps eq + 8.0 ps prod, gamma = 0.001 fs^-1):
-D:\JINR-MolMat-2026\envs\molmatmodel\python.exe Challenge_06\scripts\run_water_md_audit_supplemental.py
+& "$EnvRoot\molmatmodel\python.exe" Challenge_06\scripts\run_water_md_audit_supplemental.py
 ```
 
 ---
@@ -74,14 +77,16 @@ D:\JINR-MolMat-2026\envs\molmatmodel\python.exe Challenge_06\scripts\run_water_m
 
 ### 6.1 Summary Across All Instructor-Required Runs vs. Experimental Benchmarks
 
-| Run / Ensemble | Prod. Time (ps) | $\langle T \rangle \pm \sigma_T$ (K) | $r_1$ ($\text{\AA}$) | $g_\mathrm{OO}(r_1)$ | $n_\mathrm{OO}(3.30\text{ \AA})$ | $D_\mathrm{single}$ ($10^{-5}\text{ cm}^2/\text{s}$) | $D_\mathrm{MO}$ ($10^{-5}\text{ cm}^2/\text{s}$) | $D_\mathrm{MO} + \Delta D_\mathrm{YH,est}$ ($10^{-5}\text{ cm}^2/\text{s}$) | Wall Time (s) |
+| Run / Ensemble | Prod. Time (ps) | $\langle T \rangle \pm \sigma_T$ (K) | $r_1$ ($\text{\AA}$) | $g_\mathrm{OO}(r_1)$ | $n_\mathrm{OO}(\le 3.30\text{ \AA})$ | $r_{\min,1}$ ($\text{\AA}$) / $n_\mathrm{OO}(\le r_{\min,1})$ | $D_\mathrm{single}$ ($10^{-5}\text{ cm}^2/\text{s}$) | $D_\mathrm{MO}$ ($10^{-5}\text{ cm}^2/\text{s}$) | $D_\mathrm{MO} + \Delta D_\mathrm{YH,est}$ ($10^{-5}\text{ cm}^2/\text{s}$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Run 1 (`seed=42`)** | $2.00$ | $302.6 \pm 23.2$ | $2.78$ | $2.78$ | $4.53$ | $0.37$ | $1.28$ | $2.02$ | $187.1$ |
-| **Run 2 (`seed=137`)** | $2.00$ | $294.9 \pm 22.2$ | $2.82$ | $2.44$ | $4.47$ | $1.62$ | $2.07$ | $2.81$ | $211.4$ |
-| **Run 3 (`seed=2026`)** | $2.00$ | $300.1 \pm 27.2$ | $2.86$ | $2.27$ | $4.36$ | $1.43$ | $1.87$ | $2.61$ | $227.3$ |
-| **Mean $\pm$ SD (3 $\times$ 4,000)** | **$2.00$** | **$299.2 \pm 3.9$** | **$2.82 \pm 0.04$** | **$2.50 \pm 0.26$** | **$4.45 \pm 0.09$** | **$1.14 \pm 0.68$** | **$1.74 \pm 0.41$** | **$2.48 \pm 0.41$** | $208.6$ |
-| **Run 4 (`prod_steps=8000`)** | **$4.00$** | **$296.9 \pm 24.0$** | **$2.82$** | **$2.70$** | **$4.57$** | **$0.30$** | **$1.03$** | **$1.77$** | $400.1$ |
-| **Experimental Reference** | — | $298.15$ ($\sigma_T^\mathrm{th}=25.1$) | **$2.80$** | **$2.57\text{–}2.80$** | **$4.3\text{–}4.7$** | **$2.30$** *(NMR)* | **$2.30$** *(NMR)* | **$2.30$** *(NMR)* | — |
+| **Run 1 (`seed=42`)** | $2.00$ | $302.6 \pm 23.2$ | $2.78$ | $2.78$ | $4.534$ | $3.42$ / $5.046$ | $0.37$ | $1.28$ | $2.02$ |
+| **Run 2 (`seed=137`)** | $2.00$ | $294.9 \pm 22.2$ | $2.82$ | $2.44$ | $4.468$ | $3.78$ / $6.995$ | $1.62$ | $2.07$ | $2.81$ |
+| **Run 3 (`seed=2026`)** | $2.00$ | $300.1 \pm 27.2$ | $2.86$ | $2.27$ | $4.356$ | $3.82$ / $7.361$ | $1.43$ | $1.87$ | $2.61$ |
+| **Mean $\pm$ SD (3 $\times$ 4,000)** | **$2.00$** | **$299.2 \pm 3.9$** | **$2.82 \pm 0.04$** | **$2.50 \pm 0.26$** | **$4.453 \pm 0.090$** | **$6.467 \pm 1.244$** | **$1.14 \pm 0.68$** | **$1.74 \pm 0.41$** | **$2.48 \pm 0.41$** |
+| **Run 4 (`prod_steps=8000`)** | **$4.00$** | **$296.9 \pm 24.0$** | **$2.82$** | **$2.70$** | **$4.570$** | **$3.62$ / $6.182$** | **$0.30$** | **$1.03$** | **$1.77$** |
+| **Experimental Reference** | — | $298.15$ ($\sigma_T^\mathrm{th}=25.1$) | **$2.80$** | **$2.57\text{–}2.80$** | **$4.3\text{–}4.7$** | — *(cutoff-dependent)* | **$2.30$** *(NMR)* | **$2.30$** *(NMR)* | **$2.30$** *(NMR)* |
+
+*Coordination-number note:* Both definitions are stored separately in `outputs/water_md_challenge_summary.json` (`n_coord_OO_r330A` and `n_coord_OO_rmin1`). Because the shallow first minimum $r_{\min,1}$ fluctuates across $3.42\text{–}3.82\text{ \AA}$ on noisy 2–4 ps 32-molecule RDFs, integrating to $r_{\min,1}$ varies widely ($5.05\text{–}7.36$), whereas integrating to the standard fixed cutoff $r = 3.30\text{ \AA}$ is tightly reproducible ($4.453 \pm 0.090$; $4.570$ at 8,000 steps) and directly comparable to the $4.3\text{–}4.7$ experimental range.
 
 ### 6.2 Independent MD Audit Diagnostics (Equilibration, Unwrapping, Normalization & Diffusive Scaling)
 

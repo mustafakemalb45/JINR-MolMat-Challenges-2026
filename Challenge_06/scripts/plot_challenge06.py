@@ -116,7 +116,7 @@ def main():
     g_hh = np.array([float(x["g_HH"]) for x in rdf8])
 
     fig2, ax = plt.subplots(figsize=(8.6, 5.0), dpi=300)
-    ax.plot(r_g, g_oo, color="#1f77b4", lw=2.2, label=f"$g_{{\\mathrm{{OO}}}}(r)$ ($r_1={run8k['r1_A']:.2f}$ Å, $g_1={run8k['g1']:.2f}$)")
+    ax.plot(r_g, g_oo, color="#1f77b4", lw=2.2, label=f"$g_{{\\mathrm{{OO}}}}(r)$ ($r_1={run8k['r1_A']:.2f}$ Å, $g_1={run8k['g1']:.2f}$, $n_{{3.30}}={run8k['n_coord_OO_r330A']:.2f}$)")
     ax.plot(r_g, g_oh, color="#d62728", lw=2.0, label="$g_{\\mathrm{OH}}(r)$ (H-bond peak $\\approx 1.8$ Å)")
     ax.plot(r_g, g_hh, color="#2ca02c", lw=1.9, label="$g_{\\mathrm{HH}}(r)$")
     ax.axhline(1.0, color="gray", ls=":", lw=1.0)

@@ -2,7 +2,8 @@
 
 **Participant:** Mustafa Kemal Ballıöz (Ege University, Institute of Nuclear Sciences, Türkiye)  
 **School:** JINR BLTP One-Day Hybrid School on Molecular and Materials Modeling (20 November 2026)  
-**Instructors:** Miroslav Iliaš & Dipayan Sen
+**Instructors:** Miroslav Iliaš & Dipayan Sen  
+**Completion Status:** `PARTIALLY COMPLETED — NWChem BLOCKED` *(MACE-MP-0+D3, MOPAC PM7, GFN2-xTB, and an additional PySCF `B3LYP/6-311++G**` calculation executed cleanly; mandatory `NWChem` is `BLOCKED` on native `win-64` without WSL2. PySCF serves as an additional native DFT reference, not as evidence of NWChem execution.)*
 
 ---
 
@@ -34,10 +35,10 @@ Complete combustion of ethane converts saturated $\mathrm{C-C}$ and $\mathrm{C-H
 
 ## 3. Computational Methodology
 
-- **Conformer & Electronic States:** $\mathrm{C_2H_6}$ (staggered $D_{3d}$ global minimum, nonlinear, $\sigma=6$, singlet), $\mathrm{O_2}$ (linear, $\sigma=2$, triplet $S=1$), $\mathrm{CO_2}$ (linear, $\sigma=2$, singlet), $\mathrm{H_2O}$ (nonlinear, $\sigma=2$, singlet).
-- **Geometry Optimization & Vibrations:** ASE `BFGS` (`fmax = 5e-4 eV/Å` for MACE/MOPAC/xTB; `1e-3 eV/Å` for PySCF) followed by finite-difference harmonic Hessian (`ASE Vibrations`, $\delta = 0.01\text{ \AA}$) confirming $n_\mathrm{imag} = 0$ for all 16 species-method combinations (local minimum verified; for these rigid/small molecules, staggered $D_{3d}$ $\mathrm{C_2H_6}$ is also the known global minimum).
+- **Conformer & Electronic States:** $\mathrm{C_2H_6}$ (staggered $D_{3d}$, nonlinear, $\sigma=6$, singlet), $\mathrm{O_2}$ (linear, $\sigma=2$, triplet $S=1$), $\mathrm{CO_2}$ (linear, $\sigma=2$, singlet), $\mathrm{H_2O}$ (nonlinear, $\sigma=2$, singlet).
+- **Geometry Optimization & Eckart-Projected Harmonic Vibrations:** ASE `BFGS` (`fmax = 5e-4 eV/Å` for MACE/MOPAC/xTB; `1e-3 eV/Å` for PySCF) followed by harmonic Hessian analysis. All 16 species-method combinations were independently revalidated via analytical Eckart translational/rotational mass-weighted Hessian projection (`hessian_eckart.py`, archived in `../eckart_hessian_revalidation_all40.json`), confirming $n_\mathrm{imag} = 0$ internal vibrational modes (including analytical PySCF Hessians and `xtb 6.7.1 CLI --hess`, which also identified an upstream `xtb-python 22.1` coordinate-plane Hessian asymmetry bug documented in `SCIENTIFIC_VALIDATION.md`).
 - **PySCF `B3LYP/6-311++G**`:** LibXC `b3lyp` (`rsh=(0.0, 0.2, 0.0)`, `nlc=()`), RKS singlets and UKS triplet $\mathrm{O_2}$ (`spin=2`, $\langle S^2 \rangle = 2.0088$ vs ideal $2.0000$), grid level 5, `conv_tol=1e-10`, analytic gradients with `grid_response=True`.
-- **NWChem Status (`BLOCKED`):** No native `win-64` binary exists; syntax-verified Linux/WSL2 script preserved in `scripts/ethane_combustion_nwchem_linux_ref.py`. Exact same `B3LYP/6-311++G**` DFT level is executed natively via `PySCF`.
+- **NWChem Status (`BLOCKED`):** No native `win-64` binary exists; a syntax-verified Linux/WSL2 script is preserved in `scripts/ethane_combustion_nwchem_linux_ref.py`. `PySCF` (`B3LYP/6-311++G**`) was executed as an additional native Windows DFT reference, not as a substitute for `NWChem` execution.
 
 ---
 
@@ -56,17 +57,17 @@ Complete combustion of ethane converts saturated $\mathrm{C-C}$ and $\mathrm{C-H
 ## 5. Execution Instructions
 
 ```powershell
-$EnvRoot = "D:\JINR-MolMat-2026"
+$EnvRoot = "<PATH_TO_CONDA_ENVS>"
 $env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
-& "$EnvRoot\envs\molmatmodel\python.exe" Challenge_02\scripts\ethane_combustion_mace.py
+& "$EnvRoot\molmatmodel\python.exe" Challenge_02\scripts\ethane_combustion_mace.py
 
-$qm = "$EnvRoot\envs\qm_backends"
+$qm = "$EnvRoot\qm_backends"
 $env:PATH = "$qm\Library\bin;$qm\Scripts;$qm;$env:PATH"
 & "$qm\python.exe" Challenge_02\scripts\ethane_combustion_mopac.py
 & "$qm\python.exe" Challenge_02\scripts\ethane_combustion_xtb.py
 & "$qm\python.exe" Challenge_02\scripts\ethane_combustion_pyscf.py
 
-& "$EnvRoot\envs\molmatmodel\python.exe" Challenge_02\scripts\plot_challenge02.py
+& "$EnvRoot\molmatmodel\python.exe" Challenge_02\scripts\plot_challenge02.py
 ```
 
 ---
@@ -126,7 +127,7 @@ $env:PATH = "$qm\Library\bin;$qm\Scripts;$qm;$env:PATH"
 - **Independent GFN2-xTB Audit (Oxygen Spin Treatment & Parameterization):**
   - Verification against the standalone `xtb 6.7.1` CLI revealed two subtle technical facts: (1) `xtb-python`'s `XTB` calculator ignores the `uhf=` keyword argument and instead reads `Atoms.initial_magnetic_moments` (`ase.build.molecule("O2")` sets `[1.0, 1.0]`, giving $N_\mathrm{unpaired} = 2$ and $E = -215.034769\text{ eV}$ on the unrelaxed G2 geometry, identical to `xtb --gfn 2 --uhf 2`); (2) standard GFN2-xTB uses a spin-restricted open-shell (non-spin-polarized) Hamiltonian without atomic spin-polarization constants unless spin-polarized extensions are explicitly invoked, so triplet `O2` (`uhf=2`) lies $+6.92\text{ kJ/mol}$ *above* closed-shell singlet `O2` (`uhf=0`, $-215.106446\text{ eV}$).
   - Even with exact `--uhf 2` vs `--uhf 0` ($6.9\text{ kJ/mol}$ per $\mathrm{O_2}$), the $-746.16\text{ kJ/mol}$ ($-52.2\%$) combustion deviation is dominated by GFN2-xTB's intrinsic tight-binding parameterization, which is fitted to geometries, frequencies, and non-covalent interactions rather than atomization/redox enthalpies (`GFN1-xTB` gives an even larger deviation of $-2653.8\text{ kJ/mol}$).
-- **NWChem Platform Blocker:** `NWChem` is `BLOCKED` on native Windows without WSL2; Challenge 02 is therefore classified as **PASS WITH LIMITATIONS** for backend coverage, while the identical `B3LYP/6-311++G**` level of theory was verified via `PySCF`.
+- **NWChem Platform Blocker:** `NWChem` is explicitly requested in Challenge 02 and is `BLOCKED` on native Windows without WSL2; Challenge 02 is therefore classified as **PARTIALLY COMPLETED — NWChem BLOCKED**. `PySCF` (`B3LYP/6-311++G**`) provides an additional all-electron DFT benchmark natively on Windows, not evidence of `NWChem` execution.
 
 ---
 

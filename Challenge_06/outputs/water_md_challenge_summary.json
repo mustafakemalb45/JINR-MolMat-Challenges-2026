@@ -48,7 +48,6 @@
       "g1": 2.7802,
       "r_min1_A": 3.42,
       "g_min1": 0.8826,
-      "n_coord_OO": 5.046,
       "r2_A": 4.3,
       "g2": 1.1258,
       "D_single_origin_1e-5_cm2_s": 0.3662,
@@ -62,7 +61,9 @@
       "msd_mo_fit": {
         "slope_A2_ps": 0.76783,
         "intercept_A2": 0.33049
-      }
+      },
+      "n_coord_OO_r330A": 4.534,
+      "n_coord_OO_rmin1": 5.046
     },
     {
       "run_name": "run2_4000_seed137",
@@ -90,7 +91,6 @@
       "g1": 2.4392,
       "r_min1_A": 3.78,
       "g_min1": 0.9333,
-      "n_coord_OO": 6.995,
       "r2_A": 4.22,
       "g2": 1.05,
       "D_single_origin_1e-5_cm2_s": 1.6213,
@@ -104,7 +104,9 @@
       "msd_mo_fit": {
         "slope_A2_ps": 1.23907,
         "intercept_A2": 0.14932
-      }
+      },
+      "n_coord_OO_r330A": 4.468,
+      "n_coord_OO_rmin1": 6.995
     },
     {
       "run_name": "run3_4000_seed2026",
@@ -132,7 +134,6 @@
       "g1": 2.2711,
       "r_min1_A": 3.82,
       "g_min1": 0.8762,
-      "n_coord_OO": 7.361,
       "r2_A": 4.22,
       "g2": 1.095,
       "D_single_origin_1e-5_cm2_s": 1.4283,
@@ -146,7 +147,9 @@
       "msd_mo_fit": {
         "slope_A2_ps": 1.12173,
         "intercept_A2": 0.22858
-      }
+      },
+      "n_coord_OO_r330A": 4.356,
+      "n_coord_OO_rmin1": 7.361
     },
     {
       "run_name": "run4_8000_seed42",
@@ -174,7 +177,6 @@
       "g1": 2.7025,
       "r_min1_A": 3.62,
       "g_min1": 0.9227,
-      "n_coord_OO": 6.182,
       "r2_A": 4.46,
       "g2": 1.0893,
       "D_single_origin_1e-5_cm2_s": 0.3044,
@@ -188,7 +190,9 @@
       "msd_mo_fit": {
         "slope_A2_ps": 0.61788,
         "intercept_A2": 0.564
-      }
+      },
+      "n_coord_OO_r330A": 4.57,
+      "n_coord_OO_rmin1": 6.182
     }
   ],
   "ensemble_3x4000": {
@@ -210,7 +214,13 @@
       "min": 2.2711,
       "max": 2.7802
     },
-    "n_coord_OO": {
+    "n_coord_OO_r330A": {
+      "mean": 4.4527,
+      "std": 0.09,
+      "min": 4.356,
+      "max": 4.534
+    },
+    "n_coord_OO_rmin1": {
       "mean": 6.4673,
       "std": 1.2444,
       "min": 5.046,
@@ -234,5 +244,9 @@
       "min": 2.0198,
       "max": 2.8052
     }
+  },
+  "coordination_number_definitions": {
+    "n_coord_OO_r330A": "4*pi*rho_O * integral_0^{3.30 A} r^2 g_OO(r) dr (fixed 3.30 A experimental cutoff)",
+    "n_coord_OO_rmin1": "4*pi*rho_O * integral_0^{r_min1} r^2 g_OO(r) dr (dynamic first-minimum cutoff per trajectory)"
   }
 }

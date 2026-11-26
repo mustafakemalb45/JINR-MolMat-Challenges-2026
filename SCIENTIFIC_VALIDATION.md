@@ -1,6 +1,6 @@
 # Scientific Validation & Independent Quality-Assurance Audit
 
-This document summarizes the cross-challenge verification checks performed across `JINR-MolMat-Challenges-2026` to confirm that all calculations are physically consistent, numerically converged, independently reproduced from raw outputs, and documented without unsupported claims. For the full 16-point item-by-item audit with formal classifications, see [FINAL_SCIENTIFIC_AUDIT_REPORT.md](FINAL_SCIENTIFIC_AUDIT_REPORT.md).
+This document summarizes the cross-challenge verification checks performed across `JINR-MolMat-Challenges-2026` to confirm that all calculations are physically consistent, numerically converged, independently reproduced from raw outputs, and documented with appropriate scientific qualification. For the full item-by-item audit and peer-review response, see [FINAL_SCIENTIFIC_AUDIT_REPORT.md](FINAL_SCIENTIFIC_AUDIT_REPORT.md).
 
 ---
 
@@ -20,54 +20,59 @@ All reaction enthalpies in Challenges 02–04 were independently recomputed dire
 | :--- | :--- | :--- | :--- |
 | **02** | $\mathrm{C_2H_6 + 3.5\,O_2 \to 2\,CO_2 + 3\,H_2O}$ | `2 C, 6 H, 7 O` balanced | $\mathrm{O_2}$ treated as triplet ($S=1, 2S+1=3$): PySCF UKS $\langle S^2\rangle = 2.0088$; MOPAC `TRIPLET UHF`; GFN2-xTB via `initial_magnetic_moments=[1,1]` (verified identical to `xtb 6.7.1 CLI --uhf 2`, $-215.034769\text{ eV}$; note spin-restricted open-shell GFN2-xTB places triplet $+6.92\text{ kJ/mol}$ above singlet); MACE-MP-0 `spin=1` in `IdealGasThermo`. |
 | **03** | $\mathrm{C_3H_6 + H_2 \to C_3H_8}$ | `3 C, 8 H` balanced | All closed-shell singlets. ASE G2 `C3H6_Cs` verified as **propene** ($r_{\mathrm{C=C}} = 1.319\text{–}1.333\text{ \AA}$, $r_{\mathrm{C-C}} = 1.490\text{–}1.497\text{ \AA}$), not cyclopropane (`C3H6_D3h`). |
-| **04a** | $\mathrm{C_4H_6 + C_3H_3N \to C_7H_9N}$ | `7 C, 9 H, 1 N` balanced | All closed-shell singlets. Both `eq` and `ax` half-chair conformers optimized (`n_imag=0`); `eq` is the lower-energy half-chair across all 3 methods ($\Delta H_\mathrm{ax-eq} = +0.72\text{ to }+2.39\text{ kJ/mol}$). |
+| **04a** | $\mathrm{C_4H_6 + C_3H_3N \to C_7H_9N}$ | `7 C, 9 H, 1 N` balanced | All closed-shell singlets. Both `eq` and `ax` half-chair conformers optimized; `eq` is the lower-energy half-chair across all 3 methods ($\Delta H_\mathrm{ax-eq} = +0.72\text{ to }+2.39\text{ kJ/mol}$). |
 | **04b** | $\mathrm{C_4H_6 + C_2H_4 \to C_6H_{10}}$ | `6 C, 10 H` balanced | All closed-shell singlets; cyclohexene half-chair ($C_2$) verified ($r_{\mathrm{C=C}} = 1.3352\text{ \AA}$). |
 | **05** | $\mathrm{C_{24}H_{12} \cdots C_{24}H_{12}}$ (72 atoms) | `48 C, 24 H` balanced | Closed-shell neutral singlets; planar $D_{6h}$ monomer relaxed prior to constrained 1D slip-stacked ($\Delta x = 1.42\text{ \AA}$) 47-point $z$-scan. |
 
 ---
 
-## 3. Stationary-Point Verification (`n_imag == 0`) & Local vs. Global Minima
+## 3. Eckart-Projected Harmonic Frequency Validation (`40/40` Species Revalidated)
 
-Every geometry optimization in Challenges 02–04 converged tightly (`fmax <= 5e-4 eV/Å` for MACE/MOPAC/xTB; `fmax <= 1e-3 eV/Å` for PySCF) and passed finite-difference harmonic frequency verification (`delta = 0.01 Å`) with **40/40 species-method combinations showing zero imaginary internal modes (`n_imag = 0`)**:
-- Challenge 02: 16/16 (`C2H6`, `O2`, `CO2`, `H2O` $\times$ 4 methods) — `n_imag = 0`.
-- Challenge 03: 9/9 (`H2`, `C3H6`, `C3H8` $\times$ 3 methods) — `n_imag = 0`.
-- Challenge 04a: 12/12 (`C4H6`, `C3H3N`, `C7H9N_eq`, `C7H9N_ax` $\times$ 3 methods) — `n_imag = 0`.
-- Challenge 04b: 3/3 (`C4H6`, `C2H4`, `C6H10` via PySCF) — `n_imag = 0`.
+External peer review correctly noted that removing the lowest 5 or 6 Hessian modes by array slicing (`vib_energies[n_tr:]`) can conceal genuine imaginary vibrational modes if a rigid-body mode has a small positive numerical frequency. To resolve this rigorously:
+
+1. **Analytical Eckart Projection Implemented:** Created [hessian_eckart.py](hessian_eckart.py) and upgraded all 11 thermochemistry scripts in Challenges 02–04 to project out the exact analytical translational and rotational subspace $\mathbf{Q}_{\mathrm{tr}}$ ($5$ modes for linear, $6$ for nonlinear molecules) in mass-weighted Cartesian coordinates and diagonalize the orthogonal internal vibrational Hessian $\mathbf{F}_{\mathrm{vib}} = \mathbf{Q}_{\mathrm{vib}}^T \mathbf{F} \mathbf{Q}_{\mathrm{vib}}$.
+2. **Complete Revalidation Across All 40 Preserved Geometries:** Executed [revalidate_hessians_eckart.py](revalidate_hessians_eckart.py) across all 40 species-method combinations (`11 MACE` finite-diff $\delta=0.01\text{ \AA}$, `11 MOPAC PM7` finite-diff $\delta=0.01\text{ \AA}$, `11 GFN2-xTB` via `xtb 6.7.1 CLI --gfn 2 --hess`, and `7 PySCF` analytical Hessians `mf.Hessian().kernel()` + D3(BJ) Hessian for Challenge 04b), archiving complete signed $3N$ unprojected spectra, rigid-body subspace spectra, and internal projected spectra in [eckart_hessian_revalidation_all40.json](eckart_hessian_revalidation_all40.json):
+   - **Result:** **40 / 40 species have ZERO negative internal vibrational modes** (`n_imag_internal_all = 0`, `n_imag_internal_genuine = 0`). The lowest internal projected frequency across all 40 species is $+51.85\text{ cm}^{-1}$ (`MOPAC PM7` $\mathrm{C_4H_6}$).
+   - **Rigid-body numerical noise cleanly isolated:** Rigid-body subspace eigenvalues lie within $-59.1\text{ to }+26.5\text{ cm}^{-1}$ (`MACE`), $-20.7\text{ to }+52.0\text{ cm}^{-1}$ (`MOPAC`), $-12.8\text{ to }+10.3\text{ cm}^{-1}$ (`xtb 6.7.1 CLI`), $-7.1\text{ to }+7.2\text{ cm}^{-1}$ (`PySCF B3LYP`), and $-48.1\text{ to }+24.8\text{ cm}^{-1}$ (`PySCF ωB97X+D3` grid noise), confirming these are pure rigid-body artifacts rather than internal saddle modes.
+3. **Upstream `xtb-python 22.1` Coordinate-Plane Hessian Bug Identified:** Revalidation revealed that `xtb-python 22.1`'s ASE `XTB` calculator produces asymmetric finite-difference Hessians ($|H - H^T| \approx 1\text{–}5\text{ eV/\AA}^2$) for symmetric molecules placed on exact Cartesian planes ($x=0$ or $y=0$, as built by `ase.build.molecule`), corrupting rotational and low-frequency torsional modes (e.g., shifting $\mathrm{C_2H_6}$ torsion from $301.3\text{ cm}^{-1}$ to $712.0\text{ cm}^{-1}$, changing ZPE by $\sim 0.04\text{ eV} \approx 4\text{ kJ/mol}$ — negligible relative to the $-746\text{ kJ/mol}$ xTB combustion error). Evaluating the same saved geometries with the modern `xtb 6.7.1 CLI --hess` restores exact Hessian symmetry (`tr = (-0.0, +0.0) cm^-1`) and physical torsions ($\mathrm{C_2H_6}\ +301.32$, $\mathrm{C_3H_6}\ +166.25$, $\mathrm{C_3H_8}\ +206.82$, $\mathrm{C_4H_6}\ +112.10\text{ cm}^{-1}$), confirming `n_imag = 0` for all 11 GFN2-xTB species while preserving the original `xtb-python` run logs untouched.
 
 **Local vs. Global Minimum Distinction:**
-- *Challenges 02 & 03:* Small rigid/single-conformer molecules (`C2H6` staggered $D_{3d}$, `C3H8` staggered $C_{2v}$, `C3H6` $C_s$, linear/triatomic species) are unambiguous global gas-phase minima.
-- *Challenge 04a:* Only the two lowest-energy half-chair conformers (`eq` and `ax`) of 4-cyanocyclohexene were sampled; higher-energy boat/twist-boat conformations were not enumerated. Trans-1,3-butadiene ($s$-*trans*, $C_{2h}$) is the global conformer; $s$-*cis* lies $\sim 12\text{ kJ/mol}$ higher.
-- *Challenge 04b:* Cyclohexene half-chair ($C_2$) is the well-established global minimum.
-- *Challenge 05:* The 47-point rigid-monomer $z$-scan at fixed slip $\Delta x = 1.42\text{ \AA}$ locates the **constrained 1D minimum** along that fixed stack coordinate, not the unconstrained 216-DOF global minimum (which involves slight monomer relaxation, rotation, and lateral slip).
+- *Challenges 02 & 03:* Verified local minima corresponding to the well-established lowest-energy gas-phase conformers (`C2H6` staggered $D_{3d}$, `C3H8` staggered $C_{2v}$, `C3H6` $C_s$).
+- *Challenge 04a:* Only the `eq` and `ax` half-chair conformers of 4-cyanocyclohexene were sampled; higher-energy boat/twist-boat conformations were not enumerated.
+- *Challenge 04b:* Half-chair cyclohexene ($C_2$) is the well-established lowest-energy conformer.
+- *Challenge 05:* The 47-point rigid-monomer $z$-scan at fixed slip $\Delta x = 1.42\text{ \AA}$ locates a **constrained 1D minimum**, not an unconstrained 216-DOF global minimum.
 
 ---
 
 ## 4. Thermochemistry Decomposition & Reference Audit
 
-- **No Double Counting in MOPAC:** MOPAC `FINAL HEAT OF FORMATION` already incorporates 298.15 K ZPE and thermal enthalpy; ZPE/thermal terms were excluded from MOPAC reaction enthalpies, while harmonic frequencies were computed strictly to confirm `n_imag = 0`. Both raw elemental heats of formation ($\mathrm{O_2}$, $\mathrm{H_2}$) and standard-state elemental references ($\Delta_f H^\circ \equiv 0$) are reported side by side.
-- **Electronic Energy Decomposition:** `PySCF`, `GFN2-xTB`, and `MACE` separate $\Delta E_\mathrm{elec}$, $\Delta\mathrm{ZPE}$, $\Delta E_{0\mathrm{K}}$, $\Delta H_\mathrm{therm}(0\to 298.15\text{ K})$, and $\Delta_r H^\circ_{298.15\text{ K}}$ using CODATA constants from `ase.units`.
+- **No Double Counting in MOPAC:** MOPAC `FINAL HEAT OF FORMATION` already incorporates 298.15 K ZPE and thermal enthalpy; ZPE/thermal terms were excluded from MOPAC reaction enthalpies, while harmonic Hessians confirmed local minima. Both raw elemental heats of formation ($\mathrm{O_2}$, $\mathrm{H_2}$) and standard-state elemental references ($\Delta_f H^\circ \equiv 0$) are reported side by side.
 - **NIST / ATcT / Literature Reference Verification:**
-  - *Challenge 02:* Course/NIST LHV = $-1428.70\text{ kJ/mol}$ (`C2H6 = -83.8`); current ATcT/NIST (CAS 74-84-0, `-84.05 ± 0.11`) yields $-1428.46\text{ kJ/mol}$ ($\Delta = 0.24\text{ kJ/mol}$).
-  - *Challenge 03:* Course/NIST = $-125.11\text{ kJ/mol}$ (`C3H6 = +20.41`, `C3H8 = -104.7`); current ATcT/NIST (`+20.08 ± 0.17`, `-105.00 ± 0.15`) yields $-125.08\text{ kJ/mol}$ ($\Delta = 0.03\text{ kJ/mol}$).
-  - *Challenge 04a:* **4-cyanocyclohexene (CAS 100-45-8) has NO evaluated experimental gas-phase $\Delta_f H^\circ$ in NIST Chemistry WebBook.** Accordingly, `+120.5 ± 1.5 kJ/mol` ($\Delta_r H^\circ = -170.10\text{ kJ/mol}$) is explicitly attributed to the instructor's course README (`exercise_04/README.md`) rather than NIST.
-  - *Challenge 04b:* NIST cyclohexene Diels–Alder $\Delta_r H^\circ = -166.70\text{ kJ/mol}$ (ATcT: $-4.24 - (111.23 + 52.47) = -167.94\text{ kJ/mol}$).
+  - *Challenge 02:* Course/NIST LHV = $-1428.70\text{ kJ/mol}$ (`C2H6 = -83.8`); ATcT/NIST (CAS 74-84-0, `-84.05 ± 0.11`) gives $-1428.46\text{ kJ/mol}$.
+  - *Challenge 03:* Course/NIST = $-125.11\text{ kJ/mol}$; ATcT/NIST gives $-125.08\text{ kJ/mol}$.
+  - *Challenge 04a:* **4-cyanocyclohexene (CAS 100-45-8) has no evaluated gas-phase $\Delta_f H^\circ$ in NIST Chemistry WebBook.** Accordingly, `-170.10 kJ/mol` is attributed strictly to `exercise_04/README.md`.
+  - *Challenge 04b:* NIST cyclohexene Diels–Alder $\Delta_r H^\circ = -166.70\text{ kJ/mol}$ (ATcT: $-167.94\text{ kJ/mol}$).
   - *Verified DOIs (Challenges 05 & 06):* Sedlák et al. 2013 (`10.1021/ct400036b`), Al-Hamdani et al. 2021 (`10.1038/s41467-021-24119-3`), Skinner et al. 2013 (`10.1063/1.4790861`), Soper 2013 (`10.1155/2013/279463`), Holz et al. 2000 (`10.1039/B005319H`), Yeh & Hummer 2004 (`10.1021/jp0477147`).
 
 ---
 
-## 5. Key Diagnostic Audits Performed
+## 5. Key Diagnostic Audits & Qualified Interpretations
 
-1. **Challenge 02 GFN2-xTB Spin & Combustion Audit:** Verified that `xtb-python`'s `XTB` calculator ignores `uhf=` and uses `Atoms.initial_magnetic_moments` (`ase.build.molecule("O2")` assigns `[1.0, 1.0]`, giving `-215.034769 eV`, matching `xtb 6.7.1 CLI --gfn 2 --uhf 2` to all digits). Standard GFN2-xTB is spin-restricted open-shell (non-spin-polarized), placing triplet $\mathrm{O_2}$ $+6.92\text{ kJ/mol}$ above singlet $\mathrm{O_2}$; the $-746.16\text{ kJ/mol}$ ($-52.23\%$) ethane combustion deviation is primarily an intrinsic tight-binding parameterization bias for bond breaking/redox energies.
-2. **Challenge 04b PySCF LibXC, VV10=OFF, and BSSE vs. BSIE Audit:**
-   - Inspected LibXC metadata in `PySCF 2.15.1` (`libxc 7.1.2`): confirmed `wb97x_v` (ID 466) and `wb97m_v` (ID 531) activate VV10 (`nlc = (((6.0, 0.01), 1),)`) by default. Earlier benchmark files that inadvertently retained VV10 alongside D3(BJ) were replaced by `diels_alder_cyclohexene_pyscf_audit.py` with VV10 explicitly disabled (`mf.nlc = ""`, `mf.do_nlc = lambda *a, **kw: False`, verified $E_\mathrm{nlc} = 0.0$).
-   - Clean `ωB97M-D3(BJ)/def2-TZVP (VV10=OFF)` gives **$-172.63\text{ kJ/mol}$** ($-3.56\%$, within $0.72\text{ kJ/mol}$ of `MACE-OFF23`'s $-173.35\text{ kJ/mol}$), and `def2-QZVP` gives **$-170.87\text{ kJ/mol}$** ($-2.50\%$).
-   - Quantitatively decomposed the $+30.46\text{ kJ/mol}$ `def2-SVP → def2-TZVP` basis shift via adduct-geometry triplet fragment Boys–Bernardi counterpoise calculations: **fragment BSSE reduction = $+9.22\text{ kJ/mol}$ ($\approx 30\%$; $-12.27 \to -3.04\text{ kJ/mol}$)** and **intrinsic BSIE = $+21.24\text{ kJ/mol}$ ($\approx 70\%$)**. The `def2-TZVP → def2-QZVP` residual shift is $+1.68\text{ to }+1.76\text{ kJ/mol}$.
-3. **Challenge 05 Finer-Grid & Cutoff Audit:** 47-point fine scan ($\Delta z = 0.025\text{ \AA}$ in $3.20\text{–}3.60\text{ \AA}$, extending to $10.0\text{ \AA}$) revealed bare `MACE-MP-0`'s true spline minimum at $3.689\text{ \AA}$ ($-71.57\text{ kJ/mol}$), exact MLIP cutoff truncation ($5.0\text{ \AA}$ for `MACE-OFF23`, $6.0\text{ \AA}$ for bare `MACE-MP-0`), heavy double counting in `MACE-MP-0+D3` ($-162.63\text{ kJ/mol}$), and the long-range quadrupole repulsion barrier in `GFN2-xTB` ($+6.8\text{ kJ/mol}$ at $7.0\text{ \AA}$).
-4. **Challenge 06 Water MD Deep Audit:** Verified exact COM conservation ($\le 1.97 \times 10^{-13}\text{ \AA}$), exact periodic unwrapping (`max_O_step <= 0.097 Å`), sound RDF tail normalization ($g_\mathrm{OO}(r \ge 4.2\text{ \AA}) = 1.000\text{–}1.041$), and CUDA `float32` chaotic divergence (`0.0598 Å` frame-0 RMSD between `run1` and `run4`). Explicitly flagged three physical limitations: (i) residual $E_\mathrm{pot}$ equilibration drift ($-0.15\text{ to }-0.63\text{ eV}$), (ii) subdiffusive scaling ($\alpha_\mathrm{MO} = 0.553\text{–}0.862 < 1$), and (iii) un-minimized cubic lattice heating in the supplemental weak-friction 10 ps run ($T = 516.7\text{ K}$ after $2.0\text{ ps}$, $\langle T \rangle = 325.7\text{ K}$).
+1. **Challenge 04b PySCF LibXC, `VV10=OFF`, and Diagnostic Ghost-Basis Test:**
+   - Verified `wb97x_v` (LibXC 466) and `wb97m_v` (LibXC 531) activate VV10 by default in PySCF. Clean `VV10=OFF` `ωB97M-D3(BJ)` yields **$-172.63\text{ kJ/mol}$** (`def2-TZVP`, $-3.56\%$) and **$-170.87\text{ kJ/mol}$** (`def2-QZVP`, $-2.50\%$).
+   - The `def2-SVP → def2-TZVP` shift ($+30.46\text{ to }+31.44\text{ kJ/mol}$) drops to $+1.68\text{ to }+1.76\text{ kJ/mol}$ at `def2-TZVP → def2-QZVP`. The adduct-geometry covalently fragmented UKS triplet ghost-basis test ($-12.27 \to -3.04\text{ kJ/mol}$, change $+9.22\text{ kJ/mol}$) is explicitly documented as a **model-dependent diagnostic estimate** (not an exact unique BSSE/BSIE partition) indicating that intrinsic basis-set incompleteness also contributes substantially.
+2. **Challenge 05 Coronene Dimer Dispersion Interpretations:**
+   - Local MLIP radial cutoff truncation is directly measured (`MACE-OFF23` $E_\mathrm{int} \equiv 0$ for $z \ge 5.0\text{ \AA}$; bare `MACE-MP-0` $E_\mathrm{int} \equiv 0$ for $z \ge 6.0\text{ \AA}$).
+   - Overbinding in `MACE-MP-0 + D3` ($-162.63\text{ kJ/mol}$) is interpreted cautiously as excessive additive attraction (possible double-counting on top of bare `MACE-MP-0`'s $-71.57\text{ kJ/mol}$ well), and `GFN2-xTB`'s positive feature at $6\text{–}10\text{ \AA}$ ($+6.82\text{ kJ/mol}$ at $7.0\text{ \AA}$) is noted as qualitatively consistent with long-range electrostatic repulsion without claiming proof via energy decomposition analysis.
+3. **Challenge 06 Water MD Synchronization & Diagnostics:**
+   - Synchronized both explicit coordination-number definitions across `run_water_md_challenge.py`, `water_md_challenge_summary.json`, plots, and READMEs without rerunning MD:
+     - `n_coord_OO_r330A` (fixed $3.30\text{ \AA}$ cutoff): `4.534, 4.468, 4.356` (mean `4.453 ± 0.090`), `run4 = 4.570`.
+     - `n_coord_OO_rmin1` (dynamic per-run $r_{\min,1}$ cutoff): `5.046, 6.995, 7.361` (mean `6.467 ± 1.244`), `run4 = 6.182`.
+   - Documented COM conservation ($\le 1.97 \times 10^{-13}\text{ \AA}$), exact periodic unwrapping (`max_O_step <= 0.097 Å`), RDF tail normalization ($1.000\text{–}1.041$), CUDA `float32` chaotic divergence (`0.0598 Å` f0 RMSD), residual $E_\mathrm{pot}$ drift ($-0.15\text{ to }-0.63\text{ eV}$), subdiffusive exponents ($\alpha_\mathrm{MO} = 0.553\text{–}0.862$), and the supplemental 10 ps low-friction diagnostic run.
 
 ---
 
 ## 6. Documented Platform Blockers (Zero Fabrications)
 
-- **`NWChem` (Challenges 01 & 02):** `BLOCKED` on native `win-64` without WSL2. Syntax-verified Linux/WSL2 scripts are preserved; identical all-electron `B3LYP/6-31G*` and `B3LYP/6-311++G**` calculations were executed natively via `PySCF 2.15.1`.
-- **Optional `Quantum ESPRESSO pw.x` & `ALIGNN/DGL` (Exercise 01):** `BLOCKED` on native `win-64` without WSL2 (no `conda-forge win-64` QE build; `data.dgl.ai` wheel index unreachable and PyPI `dgl 2.2.1` incompatible with `PyTorch 2.11+cu128` required for RTX 5090 `sm_120`).
+- **`NWChem` (Required by Challenges 01 & 02):** `BLOCKED` on native `win-64` without WSL2. Challenges 01 and 02 are therefore classified as **`PARTIALLY COMPLETED — NWChem BLOCKED`**. Syntax-verified Linux/WSL2 scripts are preserved; `PySCF 2.15.1` (`B3LYP/6-31G*` and `B3LYP/6-311++G**`) is documented as an additional native DFT benchmark, not evidence of `NWChem` execution.
+- **Optional `Quantum ESPRESSO pw.x` & `ALIGNN/DGL` (Exercise 01):** `BLOCKED` on native `win-64` without WSL2.

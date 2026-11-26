@@ -192,11 +192,14 @@ def run_single_md(run_name, seed, equil_steps, prod_steps, calc, box_len=9.865, 
     r2_sim = float(r_grid[mask_2nd][peak2_idx])
     g2_sim = float(g_oo[mask_2nd][peak2_idx])
 
-    # First-shell coordination number n_OO = 4*pi*rho_O * integral_0^{r_min1} r^2 g_OO(r) dr
+    # First-shell coordination numbers (both standard fixed-cutoff 3.30 A and dynamic r_min1):
+    # n_OO(R) = 4*pi*rho_O * integral_0^R r^2 g_OO(r) dr
     rho_o = 32.0 / (box_len ** 3)
     dr = float(r_grid[1] - r_grid[0])
-    coord_mask = r_grid <= r_min1
-    n_coord_oo = float(4.0 * np.pi * rho_o * np.sum((r_grid[coord_mask] ** 2) * g_oo[coord_mask]) * dr)
+    coord_mask_330 = r_grid <= 3.30
+    n_coord_oo_r330 = float(4.0 * np.pi * rho_o * np.sum((r_grid[coord_mask_330] ** 2) * g_oo[coord_mask_330]) * dr)
+    coord_mask_rmin1 = r_grid <= r_min1
+    n_coord_oo_rmin1 = float(4.0 * np.pi * rho_o * np.sum((r_grid[coord_mask_rmin1] ** 2) * g_oo[coord_mask_rmin1]) * dr)
 
     rdf_csv = OUT_DIR / f"{run_name}_rdf.csv"
     with open(rdf_csv, "w", newline="", encoding="utf-8") as fh:
@@ -249,7 +252,7 @@ def run_single_md(run_name, seed, equil_steps, prod_steps, calc, box_len=9.865, 
     print(f"Production Temperature       : {np.mean(temps):.2f} +/- {np.std(temps):.2f} K (theory sigma_T = {sigma_T_theory:.2f} K)")
     print(f"1st O-O Peak Position r1     : {r1_sim:.3f} A (Expt: 2.80 A)")
     print(f"1st O-O Peak Height g(r1)    : {g1_sim:.3f}   (Expt: 2.57 - 2.80)")
-    print(f"1st O-O Min (r_min1, g_min1) : {r_min1:.3f} A, {g_min1:.3f} | Coord. Number n_OO = {n_coord_oo:.2f}")
+    print(f"1st O-O Min (r_min1, g_min1) : {r_min1:.3f} A, {g_min1:.3f} | n_OO(<=3.30 A) = {n_coord_oo_r330:.3f} | n_OO(<=r_min1) = {n_coord_oo_rmin1:.3f}")
     print(f"2nd O-O Peak (r2, g2)        : {r2_sim:.3f} A, {g2_sim:.3f}")
     print(f"D (official single-origin)   : {D_single:.3f} x 10^-5 cm^2/s (Expt NMR: 2.30)")
     print(f"D (multi-origin MSD)         : {D_mo:.3f} x 10^-5 cm^2/s (YH-corrected: {D_mo + dD_yh:.3f})")
@@ -280,7 +283,8 @@ def run_single_md(run_name, seed, equil_steps, prod_steps, calc, box_len=9.865, 
         "g1": round(g1_sim, 4),
         "r_min1_A": round(r_min1, 4),
         "g_min1": round(g_min1, 4),
-        "n_coord_OO": round(n_coord_oo, 3),
+        "n_coord_OO_r330A": round(n_coord_oo_r330, 3),
+        "n_coord_OO_rmin1": round(n_coord_oo_rmin1, 3),
         "r2_A": round(r2_sim, 4),
         "g2": round(g2_sim, 4),
         "D_single_origin_1e-5_cm2_s": round(D_single, 4),
@@ -316,7 +320,7 @@ def main():
     runs_4k = [r for r in runs if r["prod_steps"] == 4000]
     ensemble_4k = {}
     if runs_4k:
-        for key in ["T_mean_K", "r1_A", "g1", "n_coord_OO", "D_single_origin_1e-5_cm2_s", "D_multi_origin_1e-5_cm2_s", "D_mo_yh_corrected_1e-5_cm2_s"]:
+        for key in ["T_mean_K", "r1_A", "g1", "n_coord_OO_r330A", "n_coord_OO_rmin1", "D_single_origin_1e-5_cm2_s", "D_multi_origin_1e-5_cm2_s", "D_mo_yh_corrected_1e-5_cm2_s"]:
             vals = [r[key] for r in runs_4k]
             ensemble_4k[key] = {
                 "mean": round(float(np.mean(vals)), 4),

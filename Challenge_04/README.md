@@ -30,8 +30,8 @@ The $[4+2]$ Diels–Alder cycloaddition converts two $\mathrm{C=C}$ $\pi$ bonds 
 ## 3. Computational Methodology & LibXC / Dispersion Verification
 
 ### 3.1 Challenge 04a (`MACE-OFF23`, `MOPAC PM7`, `GFN2-xTB`)
-- **Conformer Scope (Local vs. Global Minima):** `C4H6` initialized as *s*-trans ($C_{2h}$, $\sigma=2$, known global minimum; *s*-cis/gauche lies $\sim 12\text{ kJ/mol}$ higher); `C3H3N` planar $C_s$ ($\sigma=1$); both equatorial (`C7H9N_eq`) and axial (`C7H9N_ax`) half-chair conformers of 4-cyanocyclohexene ($\sigma=1$) optimized independently (higher-energy boat conformers were not sampled).
-- **Convergence:** ASE `BFGS` (`fmax = 5e-4 eV/Å`) + harmonic `ASE Vibrations` ($\delta = 0.01\text{ \AA}$). All 12 species-method stationary points verified as true local minima ($n_\mathrm{imag} = 0$).
+- **Conformer Scope (Local vs. Global Minima):** `C4H6` initialized as *s*-trans ($C_{2h}$, $\sigma=2$, lowest-energy conformer; *s*-cis/gauche lies $\sim 12\text{ kJ/mol}$ higher); `C3H3N` planar $C_s$ ($\sigma=1$); both equatorial (`C7H9N_eq`) and axial (`C7H9N_ax`) half-chair conformers of 4-cyanocyclohexene ($\sigma=1$) optimized independently (higher-energy boat/twist-boat conformers were not sampled).
+- **Convergence & Eckart Projection:** ASE `BFGS` (`fmax = 5e-4 eV/Å`) followed by harmonic Hessian analysis. All 12 Challenge 04a species-method stationary points and all 3 Challenge 04b PySCF stationary points were revalidated via analytical Eckart translational/rotational mass-weighted Hessian projection (`../eckart_hessian_revalidation_all40.json`), confirming $n_\mathrm{imag} = 0$ internal vibrational modes across all 15 species.
 
 ### 3.2 Challenge 04b (`PySCF 2.15.1` + `simple-dftd3 1.4.0`)
 - **Geometry Optimization & Harmonic Frequencies (`scripts/diels_alder_cyclohexene_pyscf.py`):** `wb97x` (`HYB_GGA_XC_WB97X`) + `dftd3.pyscf(version="d3bj")` with `def2-SVP` (RI-JK density fitting, `grid_level=4`, `conv_tol=1e-10`, analytic gradients with `grid_response=True`, `BFGS fmax = 1e-3 eV/Å`, `ASE Vibrations delta = 0.01 Å`), confirming $n_\mathrm{imag} = 0$ for $\mathrm{C_4H_6}$, $\mathrm{C_2H_4}$, and half-chair $\mathrm{C_6H_{10}}$ ($C_2$, $\sigma=2$).
@@ -43,7 +43,7 @@ The $[4+2]$ Diels–Alder cycloaddition converts two $\mathrm{C=C}$ $\pi$ bonds 
     - `wb97x_v`: `rsh=(0.3, 1.0, -0.833)`, `nlc=(((6.0, 0.01), 1),)` (VV10 enabled by default!)
     - `wb97m_v`: `rsh=(0.3, 1.0, -0.85)`, `nlc=(((6.0, 0.01), 1),)` (VV10 enabled by default!)
   - **Strict Prevention of VV10 + D3(BJ) Double-Counting:** For `ωB97M-D3(BJ)` and `ωB97X-D3(BJ)` (Najibi & Goerigk 2018 parameterization based on the `wb97m_v` / `wb97x_v` XC kernels), VV10 was **explicitly disabled** (`mf.nlc = ""` and `mf.do_nlc = lambda *a, **kw: False`), verified quantitatively by comparing `wb97m_v` (VV10 ON: $\Delta E = -198.36\text{ kJ/mol}$) vs `wb97m_v` (VV10 OFF, no D3: $\Delta E = -173.25\text{ kJ/mol}$, proving VV10 contributes $-25.11\text{ kJ/mol}$) vs `wb97m_v` (VV10 OFF + `simple-dftd3` `RationalDampingParam(method="wb97m")`: $\Delta E = -173.25 - 19.21 = -192.47\text{ kJ/mol}$).
-  - **Quantitative Basis-Set Ladder & BSSE Decomposition:** Evaluated `def2-SVP → def2-TZVP → def2-QZVP` single points and Boys–Bernardi ghost-basis fragment counterpoise at `def2-SVP` and `def2-TZVP` (partitioning the adduct into $\mathrm{C_4H_6}$ and $\mathrm{C_2H_4}$ UKS triplet moieties at the adduct geometry to separate ghost-basis borrowing BSSE from intrinsic BSIE).
+  - **Basis-Set Ladder & Diagnostic Fragment Ghost-Basis Test:** Evaluated `def2-SVP → def2-TZVP → def2-QZVP` single-point reaction energies. To obtain a qualitative, model-dependent diagnostic estimate of ghost-basis borrowing (BSSE) at the adduct geometry, Boys–Bernardi ghost-basis single points were evaluated on covalently partitioned $\mathrm{C_4H_6}$ and $\mathrm{C_2H_4}$ UKS triplet moieties at `def2-SVP` and `def2-TZVP`. Because cutting covalent $\sigma$ bonds into triplet fragments is not a unique partition of a bond-forming reaction, these values are treated strictly as a diagnostic estimate rather than a rigorous exact BSSE/BSIE decomposition.
 
 ---
 
@@ -61,18 +61,18 @@ The $[4+2]$ Diels–Alder cycloaddition converts two $\mathrm{C=C}$ $\pi$ bonds 
 ## 5. Execution Instructions
 
 ```powershell
-$EnvRoot = "D:\JINR-MolMat-2026"
+$EnvRoot = "<PATH_TO_CONDA_ENVS>"
 $env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
-& "$EnvRoot\envs\molmatmodel\python.exe" Challenge_04\scripts\diels_alder_acrylonitrile_mace.py
+& "$EnvRoot\molmatmodel\python.exe" Challenge_04\scripts\diels_alder_acrylonitrile_mace.py
 
-$qm = "$EnvRoot\envs\qm_backends"
+$qm = "$EnvRoot\qm_backends"
 $env:PATH = "$qm\Library\bin;$qm\Scripts;$qm;$env:PATH"
 & "$qm\python.exe" Challenge_04\scripts\diels_alder_acrylonitrile_mopac.py
 & "$qm\python.exe" Challenge_04\scripts\diels_alder_acrylonitrile_xtb.py
 & "$qm\python.exe" Challenge_04\scripts\diels_alder_cyclohexene_pyscf.py
 & "$qm\python.exe" Challenge_04\scripts\diels_alder_cyclohexene_pyscf_audit.py
 
-& "$EnvRoot\envs\molmatmodel\python.exe" Challenge_04\scripts\plot_challenge04.py
+& "$EnvRoot\molmatmodel\python.exe" Challenge_04\scripts\plot_challenge04.py
 ```
 
 ---
@@ -109,15 +109,14 @@ Harmonic vibrational analysis at `ωB97X+D3(BJ)/def2-SVP` (all $n_\mathrm{imag}=
 | `ωB97X (2008) + D3(BJ) / def2-SVP` *(opt/freq)* | No | $-22.68$ | $-260.57$ | $-240.74$ | $-74.04$ | $-44.41\%$ |
 | **NIST Experimental Reference** | — | — | — | **$-166.70$** | $0.00$ | $0.00\%$ |
 
-### 6.3 Quantitative SVP $\to$ TZVP $\to$ QZVP Basis-Set & BSSE Decomposition
+### 6.3 Basis-Set Ladder (`def2-SVP → TZVP → QZVP`) & Diagnostic Ghost-Basis Test
 
-| Basis Transition / Term | `ωB97M-D3(BJ)` (kJ/mol) | `ωB97X (2008) + D3(BJ)` (kJ/mol) | Interpretation |
+| Basis Transition / Diagnostic Term | `ωB97M-D3(BJ)` (kJ/mol) | `ωB97X (2008) + D3(BJ)` (kJ/mol) | Interpretation |
 | :--- | :---: | :---: | :--- |
-| Total `def2-SVP → def2-TZVP` shift | $+31.44$ | $+30.46$ | Combined BSIE + BSSE reduction |
-| Fragment Boys–Bernardi BSSE at `def2-SVP` | — | $-12.27$ (`C4H6`: $-5.52$, `C2H4`: $-6.74$) | Adduct-geometry UKS triplet fragment ghost test |
-| Fragment Boys–Bernardi BSSE at `def2-TZVP` | — | $-3.04$ (`C4H6`: $-1.41$, `C2H4`: $-1.63$) | BSSE drops by $+9.22\text{ kJ/mol}$ ($\approx 30\%$ of shift) |
-| Estimated intrinsic BSIE (`SVP → TZVP`) | — | $+21.24$ ($\approx 70\%$ of shift) | Majority of SVP–TZVP shift is intrinsic basis incompleteness |
-| Residual `def2-TZVP → def2-QZVP` shift | $+1.76$ | $+1.68$ | Confirms `def2-TZVP` is within $< 2\text{ kJ/mol}$ of CBS |
+| Total `def2-SVP → def2-TZVP` shift | $+31.44$ | $+30.46$ | Combined basis-set convergence shift |
+| Residual `def2-TZVP → def2-QZVP` shift | $+1.76$ | $+1.68$ | Indicates near-CBS convergence at `def2-TZVP` |
+| Diagnostic adduct-fragment ghost test at `def2-SVP` | — | $-12.27$ (`C4H6`: $-5.52$, `C2H4`: $-6.74$) | Model-dependent UKS triplet-fragment ghost-basis shift |
+| Diagnostic adduct-fragment ghost test at `def2-TZVP` | — | $-3.04$ (`C4H6`: $-1.41$, `C2H4`: $-1.63$) | Diagnostic ghost-basis change of $+9.22\text{ kJ/mol}$ (suggests intrinsic basis-set incompleteness also plays a major role, without constituting an exact unique BSSE/BSIE partition) |
 
 ---
 
@@ -132,7 +131,7 @@ Harmonic vibrational analysis at `ωB97X+D3(BJ)/def2-SVP` (all $n_\mathrm{imag}=
 ## 8. Validation Against Appropriate References
 
 - **Challenge 04a:** `MACE-OFF23` ($-175.36\text{ kJ/mol}$ `eq`, $-174.87\text{ kJ/mol}$ Boltzmann) and `MOPAC PM7` ($-181.58\text{ kJ/mol}$) align well with the $-170.1\text{ kJ/mol}$ course reference; `GFN2-xTB` ($-256.42\text{ kJ/mol}$, $-50.7\%$) exhibits the same minimal-basis $\pi \to \sigma$ overbinding observed for the parent reaction.
-- **Challenge 04b (`PySCF`):** True `ωB97M-D3(BJ)/def2-TZVP` (`VV10=OFF`) gives **$-172.63\text{ kJ/mol}$** ($-5.93\text{ kJ/mol}$ vs NIST), matching `MACE-OFF23` ($-173.35\text{ kJ/mol}$, trained at `ωB97M-D3(BJ)/def2-TZVPPD`) to within $0.72\text{ kJ/mol}$! Extending to `def2-QZVP` yields **$-170.87\text{ kJ/mol}$** ($-4.17\text{ kJ/mol}$, $-2.50\%$). Conversely, pairing empirical D3(BJ) with the 2008 non-dispersion-fit `ωB97X` XC functional overbinds by $-43.57\text{ kJ/mol}$ at `def2-TZVP` ($-74.04\text{ kJ/mol}$ at `def2-SVP`), and our quantitative BSSE/QZVP analysis proves that $\sim 70\%$ ($+21.2\text{ kJ/mol}$) of the `def2-SVP → def2-TZVP` shift is intrinsic BSIE while $\sim 30\%$ ($+9.2\text{ kJ/mol}$) is fragment BSSE.
+- **Challenge 04b (`PySCF`):** Clean `ωB97M-D3(BJ)/def2-TZVP` (`VV10=OFF`) gives **$-172.63\text{ kJ/mol}$** ($-5.93\text{ kJ/mol}$ vs. NIST), close to `MACE-OFF23` ($-173.35\text{ kJ/mol}$, trained at `ωB97M-D3(BJ)/def2-TZVPPD`). Extending to `def2-QZVP` yields **$-170.87\text{ kJ/mol}$** ($-4.17\text{ kJ/mol}$, $-2.50\%$). Conversely, pairing empirical D3(BJ) with the 2008 non-dispersion-fit `ωB97X` XC functional overbinds by $-43.57\text{ kJ/mol}$ at `def2-TZVP` ($-74.04\text{ kJ/mol}$ at `def2-SVP`). The large `def2-SVP → def2-TZVP` shift ($+30.5\text{ to }+31.4\text{ kJ/mol}$) reflects severe small-basis error, while the model-dependent UKS triplet-fragment ghost-basis test ($-12.27 \to -3.04\text{ kJ/mol}$, change $+9.22\text{ kJ/mol}$) suggests that both ghost-basis borrowing and intrinsic basis-set incompleteness contribute substantially rather than attributing the entire shift to BSSE.
 
 ---
 
@@ -146,6 +145,6 @@ Harmonic vibrational analysis at `ωB97X+D3(BJ)/def2-SVP` (all $n_\mathrm{imag}=
 
 ## 10. Conclusions
 
-Both Challenge 04a and Challenge 04b passed full verification (`n_imag = 0` for all 15 optimized species). `MACE-OFF23` ($-175.36\text{ kJ/mol}$) and `MOPAC PM7` ($-181.58\text{ kJ/mol}$) perform well on Challenge 04a, while our audited `PySCF` protocol on Challenge 04b achieves $-172.63\text{ kJ/mol}$ (`def2-TZVP`) and $-170.87\text{ kJ/mol}$ (`def2-QZVP`) at true `ωB97M-D3(BJ)` (`VV10=OFF`) while quantitatively separating BSSE ($+9.2\text{ kJ/mol}$) from intrinsic BSIE ($+21.2\text{ kJ/mol}$).
+Both Challenge 04a and Challenge 04b were executed and verified (`PASS WITH LIMITATIONS` due to the course-provided 4-cyanocyclohexene reference and half-chair conformer scope). `MACE-OFF23` ($-175.36\text{ kJ/mol}$) and `MOPAC PM7` ($-181.58\text{ kJ/mol}$) agree reasonably with the Challenge 04a course reference, while the audited `PySCF` protocol on Challenge 04b yields $-172.63\text{ kJ/mol}$ (`def2-TZVP`) and $-170.87\text{ kJ/mol}$ (`def2-QZVP`) at clean `ωB97M-D3(BJ)` (`VV10=OFF`) and demonstrates via the `SVP → TZVP → QZVP` ladder and a diagnostic ghost-basis test that `def2-SVP` suffers substantial basis-set error.
 
 *AI Assistance Disclosure:* An AI assistant assisted with conformer setup, LibXC/VV10/BSSE audit scripting, visualization, and documentation; all calculations were executed locally.

@@ -123,15 +123,19 @@ def main():
         if vib_dir.exists():
             shutil.rmtree(vib_dir)
         atoms.calc = make_mopac_calc(f"mopac_vib_{label}")
+        import sys
+        sys.path.insert(0, str(BASE_DIR.parent))
+        from hessian_eckart import analyze_hessian_eckart
+
         vib = Vibrations(atoms, name=str(vib_dir), delta=0.01)
         vib.run()
-        vib_e = vib.get_energies()
+        H_cart = vib.get_vibrations().get_hessian_2d()
         vib.clean()
         if vib_dir.exists():
             shutil.rmtree(vib_dir)
-        internal = vib_e[6:]
-        n_imag = int(sum(1 for e in internal if abs(np.imag(e)) > 1e-6))
-        freqs = [float(np.real(e) / invcm) for e in internal]
+        eck = analyze_hessian_eckart(atoms, H_cart)
+        freqs = eck["internal_projected_frequencies_cm1"]
+        n_imag = eck["n_imag_internal_genuine"]
 
         results[label] = {"atoms": atoms, "dhf_ev": dhf_ev, "dhf_kj": to_kj(dhf_ev)}
         summary_species[label] = {
@@ -152,9 +156,9 @@ def main():
     abs_err = dr_H - EXPT_DRH_KJ
     rel_err = 100.0 * abs_err / abs(EXPT_DRH_KJ)
 
-    print(f"\ndHf(ax - eq) = {d_ax_eq:+.2f} kJ/mol | Global minimum conformer: {best_key}")
-    print(f"Reaction drH_298K (PM7) = {dr_H:+8.2f} kJ/mol ({dr_H * (kJ / mol):+.4f} eV) [Ref: {EXPT_DRH_KJ:.2f} kJ/mol]")
-    print(f"Error vs. NIST/Pedley   = {abs_err:+8.2f} kJ/mol ({rel_err:+.2f}%)")
+    print(f"\ndHf(ax - eq) = {d_ax_eq:+.2f} kJ/mol | Lower-energy half-chair conformer: {best_key}")
+    print(f"Reaction drH_298K (PM7) = {dr_H:+8.2f} kJ/mol ({dr_H * (kJ / mol):+.4f} eV) [Course Ref: {EXPT_DRH_KJ:.2f} kJ/mol]")
+    print(f"Error vs. Course Ref.   = {abs_err:+8.2f} kJ/mol ({rel_err:+.2f}%)")
 
     shutil.rmtree(SCRATCH_DIR, ignore_errors=True)
     payload = {

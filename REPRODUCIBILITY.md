@@ -1,6 +1,6 @@
 # Reproducibility Guide — JINR-MolMat-Challenges-2026
 
-This document specifies hardware, isolated portable Conda environments, model checkpoints, deterministic seeds, and exact execution commands required to reproduce all calculations, tables, and figures in `JINR-MolMat-Challenges-2026`.
+This document specifies hardware, portable Conda/pip environment specifications, CUDA PyTorch wheel sources, model checkpoints, deterministic seeds, and exact commands required to reproduce all calculations, tables, and figures in `JINR-MolMat-Challenges-2026`.
 
 ---
 
@@ -13,33 +13,48 @@ This document specifies hardware, isolated portable Conda environments, model ch
 
 ---
 
-## 2. Portable Isolated Conda Environments
+## 2. Portable Isolated Environments
 
-All scripts use `Path(__file__).resolve().parent.parent` for relative I/O and contain no hardcoded absolute paths. On the reference workstation, two portable Conda environments reside under `$EnvRoot = "D:\JINR-MolMat-2026"` (adapt `$EnvRoot` to any target directory):
+All Python scripts use `Path(__file__).resolve().parent.parent` for relative I/O and contain no hardcoded absolute paths. Both `environment.yml` and `environment_qm_backends.yml` use portable environment names (`molmatmodel` and `qm_backends`) with all local `prefix:` entries removed.
 
 ### Environment A: `molmatmodel` (MLIPs & CUDA GPU)
-- **Specs:** `environment.yml`, `requirements.txt`
-- **Packages:** Python `3.11.18`, `PyTorch 2.11.0+cu128`, `mace-torch 0.3.17`, `torch-dftd 0.5.3`, `pymatgen 2026.10.24`, `ASE 3.29.0`, `SciPy 1.17.1`, MKL-linked `NumPy 2.4.6`, `matplotlib 3.11.2`, `pandas 3.1.1`.
+- **Files:** [environment.yml](environment.yml), [requirements.txt](requirements.txt)
+- **Exact Creation & CUDA 12.8 PyTorch Installation Procedure:**
+  Because `torch==2.11.0+cu128`, `torchvision==0.26.0+cu128`, and `torchaudio==2.11.0+cu128` are hosted on the official PyTorch CUDA 12.8 wheel index rather than default PyPI, recreate the environment in two clean steps:
+  ```powershell
+  # Step 1: Create base Conda environment with MKL-backed NumPy/SciPy and ASE
+  conda create -y -n molmatmodel -c conda-forge --override-channels `
+      python=3.11 "libblas=*=*mkl" numpy=2.4.6 scipy=1.17.1 ase=3.29.0 matplotlib-base=3.11.2
+
+  # Step 2: Install PyTorch CUDA 12.8 wheels (for Blackwell sm_120 / CUDA 12.8) and MACE stack
+  conda activate molmatmodel
+  pip install --index-url https://download.pytorch.org/whl/cu128 `
+      torch==2.11.0 torchvision==0.26.0 torchaudio==2.11.0
+  pip install mace-torch==0.3.17 torch-dftd==0.5.3 pymatgen==2026.10.24 pandas==3.1.1
+  ```
+  *(Alternatively, `pip install -r requirements.txt` uses the `--extra-index-url https://download.pytorch.org/whl/cu128` header included at the top of `requirements.txt`.)*
 - **Required PyTorch 2.6+ compatibility flag for MACE/e3nn checkpoints:**
   ```powershell
   $env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
   ```
 
 ### Environment B: `qm_backends` (Native Windows seQM & All-Electron DFT)
-- **Spec:** `environment_qm_backends.yml`
-- **Creation command (native `win-64` Conda-Forge):**
+- **File:** [environment_qm_backends.yml](environment_qm_backends.yml)
+- **Portable Creation Command (`conda-forge` `win-64`):**
   ```powershell
-  conda create -y -p "$EnvRoot\envs\qm_backends" -c conda-forge --override-channels `
+  conda env create -f environment_qm_backends.yml
+  # Or equivalently from minimal explicit specs:
+  conda create -y -n qm_backends -c conda-forge --override-channels `
       python=3.11 "libblas=*=*mkl" numpy scipy ase mopac xtb xtb-python `
       pyscf dftd3-python dftd4-python matplotlib pandas
   ```
-- **Packages:** Python `3.11.18`, `mopac 23.2.5`, `xtb 6.7.1`, `xtb-python 22.1`, `pyscf 2.15.1` (`libcint 6.2.1`, `libxc 7.1.2`), `dftd3-python 1.4.0` (`simple-dftd3`), `dftd4-python 4.2.0`, `ASE 3.29.0`, `mkl 2026.2.1`.
+- **Verified Packages:** Python `3.11.18`, `mopac 23.2.5`, `xtb 6.7.1`, `xtb-python 22.1`, `pyscf 2.15.1` (`libcint 6.2.1`, `libxc 7.1.2`), `dftd3-python 1.4.0` (`simple-dftd3`), `dftd4-python 4.2.0`, `ASE 3.29.0`, `mkl 2026.2.1`.
 
 ---
 
 ## 3. Excluded Large Files & Checkpoint Acquisition
 
-Binary model weights (`*.model`, `*.pt`), Conda package caches, and scratch directories are excluded via `.gitignore`. MACE checkpoints auto-download on first run via `mace-torch`:
+Binary model weights (`*.model`, `*.pt`), Conda package caches, and temporary directories are excluded via `.gitignore`. MACE checkpoints auto-download on first run via `mace-torch`:
 
 | Checkpoint | Used In | Size | Source |
 | :--- | :--- | :---: | :--- |
@@ -51,11 +66,13 @@ Binary model weights (`*.model`, `*.pt`), Conda package caches, and scratch dire
 
 ## 4. End-to-End Reproduction Commands (Portable PowerShell)
 
+Replace `$EnvRoot` with the parent directory containing your `molmatmodel` and `qm_backends` Conda environments (or activate each named Conda environment directly):
+
 ```powershell
-$EnvRoot = "D:\JINR-MolMat-2026"   # Update if installed elsewhere
+$EnvRoot = "<PATH_TO_CONDA_ENVS>"
 $env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
-$pyMACE = "$EnvRoot\envs\molmatmodel\python.exe"
-$qm     = "$EnvRoot\envs\qm_backends"
+$pyMACE = "$EnvRoot\molmatmodel\python.exe"
+$qm     = "$EnvRoot\qm_backends"
 $env:PATH = "$qm\Library\bin;$qm\Scripts;$qm;$env:PATH"
 $pyQM   = "$qm\python.exe"
 
@@ -84,6 +101,11 @@ $pyQM   = "$qm\python.exe"
 & $pyQM   Challenge_04\scripts\diels_alder_cyclohexene_pyscf_audit.py
 & $pyMACE Challenge_04\scripts\plot_challenge04.py
 
+# Independent Eckart-Projected Hessian Revalidation (all 40 species, Challenges 02-04)
+& $pyMACE revalidate_hessians_eckart.py --backend mace
+& $pyQM   revalidate_hessians_eckart.py --backend qm
+& $pyMACE revalidate_hessians_eckart.py --backend merge
+
 # Challenge 05
 & $pyMACE Challenge_05\scripts\coronene_dimer_mace.py
 & $pyQM   Challenge_05\scripts\coronene_dimer_mopac.py
@@ -96,13 +118,13 @@ $pyQM   = "$qm\python.exe"
 & $pyMACE Challenge_06\scripts\plot_challenge06.py
 ```
 
-*Note on CUDA MD reproducibility:* Because GPU `float32` atomic reductions in PyTorch/MACE are non-associative across thread blocks, exact bit-for-bit trajectory identity is not guaranteed across independent CUDA runs even with identical NumPy RNG seeds (verified in the Challenge 06 audit: `run1` vs `run4` with `seed=42` diverged by `0.042 Å` after 1,000 equilibration steps); ensemble statistical observables remain reproducible within sampling error.
+*Note on CUDA MD reproducibility:* Because GPU `float32` atomic reductions in PyTorch/MACE are non-associative across thread blocks, exact bit-for-bit trajectory identity is not guaranteed across independent CUDA runs even with identical NumPy RNG seeds (verified in Challenge 06: `run1` vs `run4` with `seed=42` diverged by `0.0598 Å` RMSD after 1,000 equilibration steps); ensemble structural observables remain consistent within sampling variance.
 
 ---
 
 ## 5. Linux / WSL2 Execution for Blocked Backends
 
-`NWChem` (and optional `Quantum ESPRESSO pw.x`) require a Linux/MPI environment:
+`NWChem` (explicitly required by Challenges 01 and 02, `BLOCKED` on native Windows without WSL2) and optional `Quantum ESPRESSO (pw.x)` require a Linux/MPI environment:
 ```bash
 conda create -n molmat_linux -c conda-forge python=3.11 ase nwchem openmpi
 conda activate molmat_linux

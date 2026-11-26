@@ -104,6 +104,10 @@ def relax_molecule(name, is_triplet=False, fmax=1e-3):
 
 
 def analyze_vibrations(name, atoms, e_pot, geometry, symmetrynumber, is_triplet=False):
+    import sys
+    sys.path.insert(0, str(BASE_DIR.parent))
+    from hessian_eckart import analyze_hessian_eckart
+
     vib_dir = OUT_DIR / f"_tmp_vib_pyscf_{name}"
     if vib_dir.exists():
         shutil.rmtree(vib_dir)
@@ -111,16 +115,16 @@ def analyze_vibrations(name, atoms, e_pot, geometry, symmetrynumber, is_triplet=
     atoms.calc = PySCFCalculator(multiplicity=3 if is_triplet else 1)
     vib = Vibrations(atoms, name=str(vib_dir), delta=0.01)
     vib.run()
-    vib_energies = vib.get_energies()
+    H_cart = vib.get_vibrations().get_hessian_2d()
     vib.clean()
     if vib_dir.exists():
         shutil.rmtree(vib_dir)
 
-    n_tr = 5 if geometry == "linear" else 6
-    internal = vib_energies[n_tr:]
-    n_imag = int(sum(1 for e in internal if abs(np.imag(e)) > 1e-6))
-    freqs_cm1 = [float(np.real(e) / invcm) for e in internal]
-    zpe = 0.5 * float(np.sum(np.real(internal)))
+    eck = analyze_hessian_eckart(atoms, H_cart)
+    freqs_cm1 = eck["internal_projected_frequencies_cm1"]
+    n_imag = eck["n_imag_internal_genuine"]
+    internal = [f * invcm for f in freqs_cm1 if f > 0.0]
+    zpe = 0.5 * float(np.sum(internal))
 
     thermo = IdealGasThermo(
         vib_energies=internal,

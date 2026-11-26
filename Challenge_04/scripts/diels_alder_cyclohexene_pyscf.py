@@ -179,17 +179,22 @@ def main():
         if vib_dir.exists():
             shutil.rmtree(vib_dir)
         atoms.calc = PySCFD3Calculator(xc=XC_BASE, basis=BASIS_OPT, density_fit=True, grid_level=4)
+        import sys
+        sys.path.insert(0, str(BASE_DIR.parent))
+        from hessian_eckart import analyze_hessian_eckart
+
         vib = Vibrations(atoms, name=str(vib_dir), delta=0.01)
         vib.run()
-        vib_e = vib.get_energies()
+        H_cart = vib.get_vibrations().get_hessian_2d()
         vib.clean()
         if vib_dir.exists():
             shutil.rmtree(vib_dir)
 
-        internal = vib_e[6:]
-        n_imag = int(sum(1 for e in internal if abs(np.imag(e)) > 1e-6))
-        freqs = [float(np.real(e) / invcm) for e in internal]
-        zpe = 0.5 * float(np.sum(np.real(internal)))
+        eck = analyze_hessian_eckart(atoms, H_cart)
+        freqs = eck["internal_projected_frequencies_cm1"]
+        n_imag = eck["n_imag_internal_genuine"]
+        internal = [f * invcm for f in freqs if f > 0.0]
+        zpe = 0.5 * float(np.sum(internal))
 
         thermo = IdealGasThermo(
             vib_energies=internal,

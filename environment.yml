@@ -1,4 +1,4 @@
-﻿name: D:\JINR-MolMat-2026\envs\molmatmodel
+﻿name: molmatmodel
 channels:
   - conda-forge
 dependencies:
@@ -141,4 +141,7 @@ dependencies:
       - uncertainties==3.2.3
       - urllib3==2.8.0
       - wcwidth==0.9.4
-prefix: D:\JINR-MolMat-2026\envs\molmatmodel
+      # Note: torch==2.11.0+cu128, torchvision==0.26.0+cu128, and torchaudio==2.11.0+cu128
+      # are installed from the official PyTorch CUDA 12.8 wheel index:
+      #   pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0 torchvision==0.26.0 torchaudio==2.11.0
+

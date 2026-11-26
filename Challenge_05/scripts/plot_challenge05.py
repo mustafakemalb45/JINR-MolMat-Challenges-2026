@@ -34,8 +34,8 @@ def load_pes(csv_name):
 def main():
     curves = [
         ("mace_off23_pes.csv",    "MACE-OFF23 (medium, native $\\omega$B97M-D3BJ)", "#1f77b4", "-",  "o"),
-        ("mace_mp0_nod3_pes.csv", "MACE-MP-0 (bare PBE, no D3)",                   "#ff7f0e", "--", "s"),
-        ("mace_mp0_d3_pes.csv",   "MACE-MP-0 (PBE + D3, double-counted)",          "#d62728", "-.", "^"),
+        ("mace_mp0_nod3_pes.csv", "MACE-MP-0 (bare, dispersion=False)",            "#ff7f0e", "--", "s"),
+        ("mace_mp0_d3_pes.csv",   "MACE-MP-0 (+D3 via torch-dftd)",                "#d62728", "-.", "^"),
         ("mopac_pm7_pes.csv",     "MOPAC PM7 (damped empirical disp.)",            "#9467bd", "-",  "D"),
         ("mopac_pm6_d3h4_pes.csv","MOPAC PM6-D3H4 (analytical D3)",                "#2ca02c", "-",  "v"),
         ("gfn2_xtb_pes.csv",      "GFN2-xTB (analytical D4)",                      "#8c564b", "-",  "P"),
