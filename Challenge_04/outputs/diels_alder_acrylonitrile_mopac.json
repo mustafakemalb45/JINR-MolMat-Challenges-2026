@@ -1,0 +1,86 @@
+{
+  "challenge": "Challenge_04a",
+  "method": "MOPAC PM7",
+  "versions": {
+    "ase": "3.29.0",
+    "mopac": "23.2.5"
+  },
+  "reaction": "C4H6(g, 1,3-butadiene) + C3H3N(g, acrylonitrile) -> C7H9N(g, 4-cyanocyclohexene)",
+  "primary_product_conformer": "C7H9N_eq",
+  "conformer_dHf_ax_minus_eq_kJ_mol": 2.3947542400000117,
+  "species": {
+    "C4H6": {
+      "formula": "C4H6",
+      "n_atoms": 10,
+      "bfgs_steps": 21,
+      "max_residual_force_eV_A": 6.088320187643289e-05,
+      "dHf_298K_eV": 1.1781203111817067,
+      "dHf_298K_kJ_mol": 113.6713304,
+      "n_imaginary_modes": 0,
+      "lowest_5_freqs_cm1": [
+        51.85,
+        319.89,
+        492.19,
+        511.25,
+        695.25
+      ]
+    },
+    "C3H3N": {
+      "formula": "C3H3N",
+      "n_atoms": 7,
+      "bfgs_steps": 26,
+      "max_residual_force_eV_A": 8.243516151502772e-05,
+      "dHf_298K_eV": 1.897240255396414,
+      "dHf_298K_kJ_mol": 183.0558576,
+      "n_imaginary_modes": 0,
+      "lowest_5_freqs_cm1": [
+        251.62,
+        374.67,
+        621.4,
+        699.69,
+        958.65
+      ]
+    },
+    "C7H9N_eq": {
+      "formula": "C7H9N",
+      "n_atoms": 17,
+      "bfgs_steps": 91,
+      "max_residual_force_eV_A": 0.0003428799695419906,
+      "dHf_298K_eV": 1.1933658291900382,
+      "dHf_298K_kJ_mol": 115.14229928,
+      "n_imaginary_modes": 0,
+      "lowest_5_freqs_cm1": [
+        95.72,
+        155.18,
+        171.5,
+        307.62,
+        351.33
+      ]
+    },
+    "C7H9N_ax": {
+      "formula": "C7H9N",
+      "n_atoms": 17,
+      "bfgs_steps": 88,
+      "max_residual_force_eV_A": 0.000203507739605484,
+      "dHf_298K_eV": 1.2181857076985818,
+      "dHf_298K_kJ_mol": 117.53705352000001,
+      "n_imaginary_modes": 0,
+      "lowest_5_freqs_cm1": [
+        83.01,
+        137.77,
+        209.77,
+        291.43,
+        348.6
+      ]
+    }
+  },
+  "energetics": {
+    "drH_298K_kJ_mol": -181.58488872,
+    "drH_298K_eV": -1.8819947373880828,
+    "drH_298K_kcal_mol": -43.39983,
+    "expt_ref_kJ_mol": -170.1,
+    "abs_error_kJ_mol": -11.484888720000015,
+    "rel_error_pct": -6.751845220458563
+  },
+  "elapsed_s": 105.92
+}

@@ -1,0 +1,56 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments & conda caches
+.venv/
+venv/
+envs/
+cache/
+
+# Large model weights and checkpoints (reproducible via auto-download; see REPRODUCIBILITY.md)
+*.model
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Quantum chemistry & ASE scratch files
+*.chk
+*.movecs
+*.db
+*.drv
+*.gridpts*
+*.aux
+*.den
+*.res
+*.esp
+vib_*/
+tmp_*/
+tmp_qe_check/
+espresso.err
+CRASH
+
+# Large binary trajectories > 25 MB (keep compact trajectories for verification)
+# Note: Compact .traj files (< 10 MB) and .xyz/.csv/.json/.log outputs are tracked as execution evidence.
+
+# OS & IDE artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sensitive / private files
+.env
+*.key
+*.pem
+credentials*
+secrets*

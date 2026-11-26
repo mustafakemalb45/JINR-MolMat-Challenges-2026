@@ -1,0 +1,27 @@
+{
+  "challenge": "Challenge_01",
+  "title": "Computational Environment Preparation and Verification",
+  "hardware": {
+    "system": "Alienware 16 Area-51",
+    "cpu": "Intel Core Ultra 9 275HX (24 cores)",
+    "ram_gb": 64,
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU (Blackwell, sm_120, 24 GB VRAM)",
+    "os": "Windows 11 Pro"
+  },
+  "portable_environments": {
+    "molmatmodel": {
+      "path": "D:\\JINR-MolMat-2026\\envs\\molmatmodel",
+      "python": "3.11.18",
+      "role": "GPU-accelerated MLIPs (MACE-OFF23, MACE-MP-0 + torch-dftd, PyTorch 2.11.0+cu128, ASE 3.29.0, MKL NumPy 2.4.6)"
+    },
+    "qm_backends": {
+      "path": "D:\\JINR-MolMat-2026\\envs\\qm_backends",
+      "python": "3.11.18",
+      "role": "Native Windows semi-empirical & DFT engines (MOPAC 23.2.5, xTB 6.7.1 / xtb-python 22.1, PySCF 2.15.1, simple-dftd3 1.4.0, dftd4 4.2.0, ASE 3.29.0, MKL NumPy 2.4.6)"
+    }
+  },
+  "blocked_linux_only_codes": [
+    "NWChem (no official win-64 binary or conda-forge win-64 package; WSL2 prohibited without authorization)",
+    "Quantum ESPRESSO pw.x (no conda-forge win-64 package; optional check not required in Challenges 02-06)"
+  ]
+}

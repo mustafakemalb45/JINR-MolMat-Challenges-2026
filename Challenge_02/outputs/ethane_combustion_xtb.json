@@ -1,0 +1,130 @@
+{
+  "challenge": "Challenge_02",
+  "method": "GFN2-xTB",
+  "versions": {
+    "ase": "3.29.0",
+    "xtb_python": "22.1",
+    "xtb": "6.7.1"
+  },
+  "reaction": "C2H6(g) + 3.5 O2(g) -> 2 CO2(g) + 3 H2O(g)",
+  "species": {
+    "C2H6": {
+      "formula": "C2H6",
+      "n_atoms": 8,
+      "geometry": "nonlinear",
+      "symmetry_number": 6,
+      "uhf": 0,
+      "multiplicity": 1,
+      "bfgs_steps": 9,
+      "max_residual_force_eV_A": 2.8918681571674228e-05,
+      "E_elec_eV": -199.632814510532,
+      "ZPE_eV": 2.021633607154328,
+      "H_298K_eV": -197.49973834858466,
+      "H_thermal_eV": 0.11144255479300114,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        712.03,
+        860.9,
+        1044.21,
+        1069.05,
+        1154.13,
+        1204.2,
+        1209.2,
+        1265.62,
+        1399.79,
+        1433.99,
+        1507.38,
+        1509.07,
+        3023.75,
+        3034.95,
+        3040.49,
+        3041.82,
+        3048.97,
+        3051.6
+      ]
+    },
+    "O2": {
+      "formula": "O2",
+      "n_atoms": 2,
+      "geometry": "linear",
+      "symmetry_number": 2,
+      "uhf": 2,
+      "multiplicity": 3,
+      "bfgs_steps": 4,
+      "max_residual_force_eV_A": 0.00047198796839538547,
+      "E_elec_eV": -215.08201494147573,
+      "ZPE_eV": 0.10101203613134004,
+      "H_298K_eV": -214.89100116700226,
+      "H_thermal_eV": 0.09000173834212433,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        1629.43
+      ]
+    },
+    "CO2": {
+      "formula": "CO2",
+      "n_atoms": 3,
+      "geometry": "linear",
+      "symmetry_number": 2,
+      "uhf": 0,
+      "multiplicity": 1,
+      "bfgs_steps": 4,
+      "max_residual_force_eV_A": 0.00013257888234475293,
+      "E_elec_eV": -280.5072745543379,
+      "ZPE_eV": 0.3159647121571789,
+      "H_298K_eV": -280.0904823791696,
+      "H_thermal_eV": 0.1008274630111714,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        538.67,
+        538.85,
+        1425.26,
+        2594.07
+      ]
+    },
+    "H2O": {
+      "formula": "H2O",
+      "n_atoms": 3,
+      "geometry": "nonlinear",
+      "symmetry_number": 2,
+      "uhf": 0,
+      "multiplicity": 1,
+      "bfgs_steps": 4,
+      "max_residual_force_eV_A": 6.814275139263253e-05,
+      "E_elec_eV": -137.97654232326934,
+      "ZPE_eV": 0.5476174555214695,
+      "H_298K_eV": -137.32604074542317,
+      "H_thermal_eV": 0.10288412232469568,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        1538.59,
+        3643.42,
+        3651.66
+      ]
+    }
+  },
+  "bond_lengths": {
+    "C-C_in_C2H6_A": 1.5214,
+    "C-H_in_C2H6_A": 1.0878,
+    "O=O_in_O2_A": 1.2098,
+    "C=O_in_CO2_A": 1.1437,
+    "O-H_in_H2O_A": 0.9592
+  },
+  "energetics": {
+    "dE_elec_eV": -22.524309272786923,
+    "dE_elec_kJ_mol": -2173.2654781332,
+    "dZPE_eV": -0.10039394273525248,
+    "dZPE_kJ_mol": -9.686542984197354,
+    "dE_0K_eV": -22.624703215522175,
+    "dE_0K_kJ_mol": -2182.952021117397,
+    "dH_therm_eV": 0.08385865400595094,
+    "dH_therm_kJ_mol": 8.091130146842465,
+    "dcH_298K_eV": -22.540844561516224,
+    "dcH_298K_kJ_mol": -2174.860890970555,
+    "dcH_298K_kcal_mol": -519.8042282434404,
+    "expt_ref_kJ_mol": -1428.7,
+    "abs_error_kJ_mol": -746.1608909705549,
+    "rel_error_pct": -52.22656197736088
+  },
+  "elapsed_s": 1.13
+}

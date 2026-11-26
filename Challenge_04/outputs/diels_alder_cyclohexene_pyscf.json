@@ -1,0 +1,102 @@
+{
+  "challenge": "Challenge_04b",
+  "method_opt_freq": "WB97X-D3(BJ)/def2-svp (RI-JK DF)",
+  "method_sp": "WB97X-D3(BJ)/def2-tzvp//def2-svp",
+  "versions": {
+    "ase": "3.29.0",
+    "pyscf": "2.15.1",
+    "simple_dftd3": "1.4.0"
+  },
+  "reaction": "C4H6(g, 1,3-butadiene) + C2H4(g, ethene) -> C6H10(g, cyclohexene)",
+  "species": {
+    "C4H6": {
+      "formula": "C4H6",
+      "n_atoms": 10,
+      "symmetry_number": 2,
+      "bfgs_steps": 18,
+      "max_residual_force_eV_A": 0.0009412962250704094,
+      "E_elec_svp_eV": -4240.633553801173,
+      "E_elec_tzvp_eV": -4245.258619060757,
+      "ZPE_eV": 2.3345985914961296,
+      "H_corr_eV": 2.487194660300702,
+      "H_298K_svp_eV": -4238.146359140872,
+      "H_298K_tzvp_eV": -4242.771424400456,
+      "n_imaginary_modes": 0,
+      "lowest_5_freqs_cm1": [
+        161.59,
+        297.16,
+        517.45,
+        538.76,
+        787.58
+      ],
+      "elapsed_s": 429.3
+    },
+    "C2H4": {
+      "formula": "C2H4",
+      "n_atoms": 6,
+      "symmetry_number": 4,
+      "bfgs_steps": 9,
+      "max_residual_force_eV_A": 6.689239493258969e-05,
+      "E_elec_svp_eV": -2136.280950344239,
+      "E_elec_tzvp_eV": -2138.6742973868795,
+      "ZPE_eV": 1.395869799801082,
+      "H_corr_eV": 1.5043424195700936,
+      "H_298K_svp_eV": -2134.776607924669,
+      "H_298K_tzvp_eV": -2137.1699549673094,
+      "n_imaginary_modes": 0,
+      "lowest_5_freqs_cm1": [
+        822.72,
+        977.36,
+        998.26,
+        1066.31,
+        1223.91
+      ],
+      "elapsed_s": 100.2
+    },
+    "C6H10": {
+      "formula": "C6H10",
+      "n_atoms": 16,
+      "symmetry_number": 2,
+      "bfgs_steps": 64,
+      "max_residual_force_eV_A": 0.0006869230552657965,
+      "E_elec_svp_eV": -6379.615158626387,
+      "E_elec_tzvp_eV": -6386.317621872414,
+      "ZPE_eV": 4.023302457334528,
+      "H_corr_eV": 4.19713426940325,
+      "H_298K_svp_eV": -6375.418024356984,
+      "H_298K_tzvp_eV": -6382.120487603011,
+      "n_imaginary_modes": 0,
+      "lowest_5_freqs_cm1": [
+        173.24,
+        287.48,
+        401.51,
+        461.41,
+        508.53
+      ],
+      "elapsed_s": 2401.0
+    }
+  },
+  "bond_lengths": {
+    "C=C_butadiene_A": 1.3355,
+    "C=C_ethene_A": 1.3293,
+    "C=C_cyclohexene_A": 1.3352
+  },
+  "energetics": {
+    "dE_elec_svp_kJ_mol": -260.57354659745226,
+    "dE_elec_tzvp_kJ_mol": -230.08909673632556,
+    "dZPE_kJ_mol": 28.25419234094607,
+    "dH_therm_kJ_mol": -8.417079069288745,
+    "drH_298K_svp_eV": -2.4950572914431177,
+    "drH_298K_svp_kJ_mol": -240.73643332579496,
+    "drH_298K_svp_kcal_mol": -57.53738846218809,
+    "abs_error_svp_kJ_mol": -74.03643332579497,
+    "rel_error_svp_pct": -44.41297739999698,
+    "drH_298K_tzvp_eV": -2.179108235244712,
+    "drH_298K_tzvp_kJ_mol": -210.25198346458046,
+    "drH_298K_tzvp_kcal_mol": -50.251430082356705,
+    "abs_error_tzvp_kJ_mol": -43.55198346458047,
+    "rel_error_tzvp_pct": -26.12596488577113,
+    "expt_ref_kJ_mol": -166.7
+  },
+  "elapsed_s": 2930.47
+}

@@ -1,0 +1,31 @@
+{
+  "challenge": "Challenge_06",
+  "system": "Periodic cubic box of 32 H2O molecules (96 atoms)",
+  "box_length_A": 9.865,
+  "target_density_g_cm3": 0.997,
+  "potential": "MACE-OFF23 (small, float32, CUDA RTX 5090 sm_120)",
+  "ensemble": "NVT Langevin",
+  "temperature_K": 300.0,
+  "friction_inv_fs": 0.01,
+  "timestep_fs": 0.5,
+  "constraint": "FixCom()",
+  "sample_every_steps": 10,
+  "runs": [
+    {"name": "run1_4000_seed42", "seed": 42, "equil_steps": 1000, "prod_steps": 4000, "prod_ps": 2.0},
+    {"name": "run2_4000_seed137", "seed": 137, "equil_steps": 1000, "prod_steps": 4000, "prod_ps": 2.0},
+    {"name": "run3_4000_seed2026", "seed": 2026, "equil_steps": 1000, "prod_steps": 4000, "prod_ps": 2.0},
+    {"name": "run4_8000_seed42", "seed": 42, "equil_steps": 1000, "prod_steps": 8000, "prod_ps": 4.0}
+  ],
+  "experimental_benchmarks": {
+    "T_K": 298.15,
+    "r1_OO_A": 2.80,
+    "g1_OO_range": [2.57, 2.80],
+    "D_self_NMR_1e-5_cm2_s": 2.30,
+    "references": [
+      "Skinner et al., J. Chem. Phys. 2013, 138, 074506 (X-ray diffraction of ambient water)",
+      "Soper, ISRN Physical Chemistry 2013, 279463 (Neutron diffraction RDFs)",
+      "Holz, Heil & Sacco, Phys. Chem. Chem. Phys. 2000, 2, 4740-4742 (PFG-NMR self-diffusion)",
+      "Yeh & Hummer, J. Phys. Chem. B 2004, 108, 15873-15879 (Periodic finite-size diffusion correction)"
+    ]
+  }
+}

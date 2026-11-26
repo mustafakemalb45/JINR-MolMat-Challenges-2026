@@ -1,0 +1,73 @@
+{
+  "environment": "molmatmodel",
+  "timestamp": "2026-11-26 15:58:43",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.18 | packaged by conda-forge | (main, Oct 26 2026, 11:29:07) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "D:\\JINR-MolMat-2026\\envs\\molmatmodel\\python.exe",
+  "versions": {
+    "ase": "3.29.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "torch": "2.11.0+cu128",
+    "cuda_runtime": "12.8",
+    "cudnn": 91900,
+    "mace": "0.3.17",
+    "torch_dftd": "0.5.3"
+  },
+  "gpu": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "compute_capability": "12.0 (sm_120)",
+    "total_vram_gb": 23.86,
+    "fp64_matmul_diff": 0.0,
+    "fp64_autograd_max_diff": 3.637978807091713e-12,
+    "status": "PASS"
+  },
+  "ase_classical": {
+    "EMT_H2O": {
+      "energy_eV": 2.6198114833697375,
+      "max_force_eV_A": 7.7383653141715,
+      "status": "PASS"
+    },
+    "LJ_Ar2": {
+      "energy_eV": -0.010335913525328694,
+      "max_force_eV_A": 0.0008805499389172443,
+      "status": "PASS"
+    },
+    "Morse_H2": {
+      "energy_eV": 13.128737152899689,
+      "max_force_eV_A": 214.65070077645052,
+      "status": "PASS"
+    }
+  },
+  "mace_checks": {
+    "MACE-OFF23 (medium)": {
+      "device": "cuda",
+      "energy_gpu_eV": -2081.11639716893,
+      "energy_cpu_eV": -2081.11639716893,
+      "energy_diff_eV": 0.0,
+      "max_force_gpu_eV_A": 0.6474868257117593,
+      "force_diff_eV_A": 4.440892098500626e-16,
+      "status": "PASS"
+    },
+    "MACE-MP-0 (med+D3)": {
+      "device": "cuda",
+      "energy_gpu_eV": -14.169148097510673,
+      "energy_cpu_eV": -14.169148097510673,
+      "energy_diff_eV": 0.0,
+      "max_force_gpu_eV_A": 0.2262620318407274,
+      "force_diff_eV_A": 3.885780586188048e-15,
+      "status": "PASS"
+    }
+  },
+  "external_binaries_in_path": {
+    "mopac": null,
+    "xtb": null,
+    "nwchem": null,
+    "pw.x": null,
+    "mpirun": null,
+    "gap_fit": null,
+    "quip": null
+  },
+  "elapsed_s": 4.13
+}

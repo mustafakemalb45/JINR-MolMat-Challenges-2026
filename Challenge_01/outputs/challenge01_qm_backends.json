@@ -1,0 +1,62 @@
+{
+  "environment": "qm_backends",
+  "timestamp": "2026-11-26 16:04:55",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.18 | packaged by conda-forge | (main, Oct 26 2026, 11:29:07) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "D:\\JINR-MolMat-2026\\envs\\qm_backends\\python.exe",
+  "versions": {
+    "ase": "3.29.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pyscf": "2.15.1",
+    "xtb_python": "20.2",
+    "dftd3": "1.4.0",
+    "dftd4": "4.2.0"
+  },
+  "executables": {
+    "mopac": "D:\\JINR-MolMat-2026\\envs\\qm_backends\\Library\\bin\\mopac.EXE",
+    "xtb": "D:\\JINR-MolMat-2026\\envs\\qm_backends\\Library\\bin\\xtb.EXE",
+    "nwchem": null,
+    "pw.x": null,
+    "mpirun": null
+  },
+  "checks": {
+    "mopac_ase_pm7": {
+      "status": "PASS",
+      "dHf_H2O_eV": -2.5019422769052504,
+      "dHf_H2O_kJ_mol": -241.401,
+      "max_force_eV_A": 0.431155
+    },
+    "mopac_pure": {
+      "status": "PASS",
+      "returncode": 0,
+      "output_file": "check_mopac_h2o.out"
+    },
+    "gfn2_xtb": {
+      "status": "PASS",
+      "energy_H2O_eV": -137.96777587302998,
+      "max_force_eV_A": 0.749515
+    },
+    "pyscf_b3lyp_631gs": {
+      "status": "PASS",
+      "converged": true,
+      "energy_H2O_Ha": -76.40702357277488,
+      "energy_H2O_eV": -2079.141013411705,
+      "max_force_eV_A": 0.018781
+    },
+    "pyscf_dftd3": {
+      "status": "PASS",
+      "energy_b3lyp_d3bj_Ha": -76.40759747201776,
+      "d3bj_correction_Ha": -0.0005739
+    },
+    "nwchem": {
+      "status": "BLOCKED",
+      "reason": "No official native Windows binary or conda-forge win-64 package exists; WSL2 installation prohibited without explicit user authorization. Equivalent B3LYP/6-31G* and B3LYP/6-311++G** DFT calculations verified via PySCF 2.15.1 natively on Windows."
+    },
+    "quantum_espresso_pwx": {
+      "status": "BLOCKED",
+      "reason": "No conda-forge win-64 package for pw.x; WSL2 installation prohibited without explicit user authorization. Optional check (not required by Challenges 02-06)."
+    }
+  },
+  "elapsed_s": 0.8
+}

@@ -1,0 +1,188 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.5                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM7 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 4)              Thu Nov 26 16:05:04 2026  *
+ *  PM7        - The PM7 Hamiltonian to be used
+ *  PRECISE    - TIGHTER CRITERIA TO BE USED
+ *  1SCF       - DO 1 SCF AND THEN STOP 
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  RELSCF     - DEFAULT SCF CRITERION MULTIPLIED BY 0.0001
+ *              (DEFAULT SCF CRITERION = 0.00010)
+ *  GRADIENTS  - ALL GRADIENTS TO BE PRINTED
+ *  DISP       - PRINT DISPERSION AND HYDROGEN BOND ENERGIES
+ *******************************************************************************
+PM7 1SCF GRADIENTS PRECISE DISP RELSCF=0.0001
+ Title: ASE calculation
+
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+
+     1       O          0.00000000  *   0.00000000  *   0.10773094  *
+     2       H         -0.00000000  *   0.75982124  *  -0.47128147  *
+     3       H         -0.00000000  *  -0.75982124  *  -0.47128147  *
+
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM           X           Y           Z
+
+     1         O          0.0000      0.0000      0.1077
+     2         H         -0.0000      0.7598     -0.4713
+     3         H         -0.0000     -0.7598     -0.4713
+
+ General Reference for PM7:
+ "Optimization of Parameters for Semiempirical Methods VI: More Modifications to the 
+ NDDO Approximations and Re-optimization of Parameters", J. J. P. Stewart, J. Mol. Mod., 1:32, 19 (2013)
+ https://link.springer.com/article/10.1007/s00894-012-1667-x
+
+           Empirical Formula: H2 O  =     3 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C2v 
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 4
+
+  SCF CRITERION =    0.1000E-09
+
+ -------------------------------------------------------------------------------
+ PM7 1SCF GRADIENTS PRECISE DISP RELSCF=0.0001
+ Title: ASE calculation
+
+
+
+     1SCF WAS SPECIFIED, SO BFGS WAS NOT USED                 
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM7 CALCULATION
+                                                       MOPAC v23.2.5 Windows
+                                                       Thu Nov 26 16:05:04 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =        -57.79986 KCAL/MOL =    -241.83461 KJ/MOL
+
+          TOTAL ENERGY            =      -7441.15940 KCAL/MOL = ELECTRONIC ENERGY + CORE-CORE REPULSION
+          ENERGY OF ATOMS         =       7383.36474 KCAL/MOL
+                              SUM =        -57.79466 KCAL/MOL
+          DISPERSION ENERGY       =         -0.00520 KCAL/MOL
+                              SUM =        -57.79986 KCAL/MOL = FINAL HEAT OF FORMATION
+
+
+
+          TOTAL ENERGY            =       -322.67921 EV
+          ELECTRONIC ENERGY       =       -469.19332 EV 
+          CORE-CORE REPULSION     =        146.51411 EV
+          COSMO AREA              =         42.43 SQUARE ANGSTROMS
+          COSMO VOLUME            =         25.18 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          0.01650          =       0.00952 PER ATOM
+          IONIZATION POTENTIAL    =         12.115569 EV
+          HOMO LUMO ENERGIES (EV) =        -12.116  4.049
+          NO. OF FILLED LEVELS    =          4
+          MOLECULAR WEIGHT        =         18.0152         POINT GROUP:  C2v 
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            H     3    H     2     1.51964
+            H     2    O     1     0.57901
+            H     2    O     1     0.00000
+
+
+          SCF CALCULATIONS        =          1
+
+          WALL-CLOCK TIME         =      0.016 SECONDS
+          COMPUTATION TIME        =      0.016 SECONDS
+
+
+
+       FINAL  POINT  AND  DERIVATIVES
+
+   PARAMETER     ATOM    TYPE            VALUE        GRADIENT
+      1          1  O    CARTESIAN X     0.000000      0.000000  KCAL/ANGSTROM
+      2          1  O    CARTESIAN Y     0.000000     -0.000000  KCAL/ANGSTROM
+      3          1  O    CARTESIAN Z     0.107731     -0.010632  KCAL/ANGSTROM
+      4          2  H    CARTESIAN X    -0.000000      0.000000  KCAL/ANGSTROM
+      5          2  H    CARTESIAN Y     0.759821     -0.007160  KCAL/ANGSTROM
+      6          2  H    CARTESIAN Z    -0.471281      0.005316  KCAL/ANGSTROM
+      7          3  H    CARTESIAN X    -0.000000      0.000000  KCAL/ANGSTROM
+      8          3  H    CARTESIAN Y    -0.759821      0.007160  KCAL/ANGSTROM
+      9          3  H    CARTESIAN Z    -0.471281      0.005316  KCAL/ANGSTROM
+
+
+
+
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+
+     1       O          0.00000000  *   0.00000000  *   0.10773094  *
+     2       H         -0.00000000  *   0.75982124  *  -0.47128147  *
+     3       H         -0.00000000  *  -0.75982124  *  -0.47128147  *
+
+                             CARTESIAN COORDINATES
+
+   1    O        0.000000000     0.000000000     0.107730944
+   2    H       -0.000000000     0.759821237    -0.471281471
+   3    H       -0.000000000    -0.759821236    -0.471281471
+
+
+           Empirical Formula: H2 O  =     3 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C2v 
+
+
+                  EIGENVALUES  
+ -29.61514 -17.83974 -14.21592 -12.11557   4.04877   6.35105
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       
+    1          O          -0.649388        6.6494     1.81328     4.83611
+    2          H           0.324694        0.6753     0.67531
+    3          H           0.324694        0.6753     0.67531
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.    -0.000     0.000    -1.806     1.806
+ HYBRID        -0.000    -0.000    -0.323     0.323
+ SUM           -0.000     0.000    -2.129     2.129
+
+
+          ATOMIC ORBITAL ELECTRON POPULATIONS
+
+     Atom    s        px        py        pz   
+    1  O   1.81328   2.00000   1.35058   1.48553
+    2  H   0.67531
+    3  H   0.67531
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             0.02 SECONDS
+
+ == MOPAC DONE ==

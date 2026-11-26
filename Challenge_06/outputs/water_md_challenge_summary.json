@@ -1,0 +1,238 @@
+{
+  "challenge": "Challenge_06",
+  "model": "MACE-OFF23 (small, float32)",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "versions": {
+    "ase": "3.29.0",
+    "mace": "0.3.17",
+    "torch": "2.11.0+cu128"
+  },
+  "experimental_reference": {
+    "T_K": 298.15,
+    "r1_A": 2.8,
+    "g1_range": [
+      2.57,
+      2.8
+    ],
+    "D_NMR_1e-5_cm2_s": 2.3,
+    "n_coord_OO_range": [
+      4.3,
+      4.7
+    ]
+  },
+  "runs": [
+    {
+      "run_name": "run1_4000_seed42",
+      "seed": 42,
+      "n_molecules": 32,
+      "n_atoms": 96,
+      "box_len_A": 9.865,
+      "density_g_cm3": 0.99711,
+      "dt_fs": 0.5,
+      "equil_steps": 1000,
+      "equil_ps": 0.5,
+      "prod_steps": 4000,
+      "prod_ps": 2.0,
+      "sample_every": 10,
+      "n_frames": 400,
+      "elapsed_s": 187.13,
+      "steps_per_s": 26.72,
+      "T_mean_K": 302.641,
+      "T_std_K": 23.196,
+      "T_theory_std_K": 25.131,
+      "E_pot_mean_eV": -66608.83949,
+      "E_pot_std_eV": 0.52188,
+      "E_kin_mean_eV": 3.71634,
+      "r1_A": 2.78,
+      "g1": 2.7802,
+      "r_min1_A": 3.42,
+      "g_min1": 0.8826,
+      "n_coord_OO": 5.046,
+      "r2_A": 4.3,
+      "g2": 1.1258,
+      "D_single_origin_1e-5_cm2_s": 0.3662,
+      "D_multi_origin_1e-5_cm2_s": 1.2797,
+      "dD_yeh_hummer_1e-5_cm2_s": 0.74,
+      "D_mo_yh_corrected_1e-5_cm2_s": 2.0198,
+      "msd_single_fit": {
+        "slope_A2_ps": 0.21975,
+        "intercept_A2": 1.45349
+      },
+      "msd_mo_fit": {
+        "slope_A2_ps": 0.76783,
+        "intercept_A2": 0.33049
+      }
+    },
+    {
+      "run_name": "run2_4000_seed137",
+      "seed": 137,
+      "n_molecules": 32,
+      "n_atoms": 96,
+      "box_len_A": 9.865,
+      "density_g_cm3": 0.99711,
+      "dt_fs": 0.5,
+      "equil_steps": 1000,
+      "equil_ps": 0.5,
+      "prod_steps": 4000,
+      "prod_ps": 2.0,
+      "sample_every": 10,
+      "n_frames": 400,
+      "elapsed_s": 211.42,
+      "steps_per_s": 23.65,
+      "T_mean_K": 294.932,
+      "T_std_K": 22.167,
+      "T_theory_std_K": 25.131,
+      "E_pot_mean_eV": -66608.6332,
+      "E_pot_std_eV": 0.43362,
+      "E_kin_mean_eV": 3.62168,
+      "r1_A": 2.82,
+      "g1": 2.4392,
+      "r_min1_A": 3.78,
+      "g_min1": 0.9333,
+      "n_coord_OO": 6.995,
+      "r2_A": 4.22,
+      "g2": 1.05,
+      "D_single_origin_1e-5_cm2_s": 1.6213,
+      "D_multi_origin_1e-5_cm2_s": 2.0651,
+      "dD_yeh_hummer_1e-5_cm2_s": 0.74,
+      "D_mo_yh_corrected_1e-5_cm2_s": 2.8052,
+      "msd_single_fit": {
+        "slope_A2_ps": 0.97281,
+        "intercept_A2": 0.67187
+      },
+      "msd_mo_fit": {
+        "slope_A2_ps": 1.23907,
+        "intercept_A2": 0.14932
+      }
+    },
+    {
+      "run_name": "run3_4000_seed2026",
+      "seed": 2026,
+      "n_molecules": 32,
+      "n_atoms": 96,
+      "box_len_A": 9.865,
+      "density_g_cm3": 0.99711,
+      "dt_fs": 0.5,
+      "equil_steps": 1000,
+      "equil_ps": 0.5,
+      "prod_steps": 4000,
+      "prod_ps": 2.0,
+      "sample_every": 10,
+      "n_frames": 400,
+      "elapsed_s": 227.29,
+      "steps_per_s": 22.0,
+      "T_mean_K": 300.109,
+      "T_std_K": 27.237,
+      "T_theory_std_K": 25.131,
+      "E_pot_mean_eV": -66608.14756,
+      "E_pot_std_eV": 0.32464,
+      "E_kin_mean_eV": 3.68525,
+      "r1_A": 2.86,
+      "g1": 2.2711,
+      "r_min1_A": 3.82,
+      "g_min1": 0.8762,
+      "n_coord_OO": 7.361,
+      "r2_A": 4.22,
+      "g2": 1.095,
+      "D_single_origin_1e-5_cm2_s": 1.4283,
+      "D_multi_origin_1e-5_cm2_s": 1.8695,
+      "dD_yeh_hummer_1e-5_cm2_s": 0.74,
+      "D_mo_yh_corrected_1e-5_cm2_s": 2.6096,
+      "msd_single_fit": {
+        "slope_A2_ps": 0.85698,
+        "intercept_A2": 0.39555
+      },
+      "msd_mo_fit": {
+        "slope_A2_ps": 1.12173,
+        "intercept_A2": 0.22858
+      }
+    },
+    {
+      "run_name": "run4_8000_seed42",
+      "seed": 42,
+      "n_molecules": 32,
+      "n_atoms": 96,
+      "box_len_A": 9.865,
+      "density_g_cm3": 0.99711,
+      "dt_fs": 0.5,
+      "equil_steps": 1000,
+      "equil_ps": 0.5,
+      "prod_steps": 8000,
+      "prod_ps": 4.0,
+      "sample_every": 10,
+      "n_frames": 800,
+      "elapsed_s": 400.05,
+      "steps_per_s": 22.5,
+      "T_mean_K": 296.927,
+      "T_std_K": 23.986,
+      "T_theory_std_K": 25.131,
+      "E_pot_mean_eV": -66608.88771,
+      "E_pot_std_eV": 0.41263,
+      "E_kin_mean_eV": 3.64617,
+      "r1_A": 2.82,
+      "g1": 2.7025,
+      "r_min1_A": 3.62,
+      "g_min1": 0.9227,
+      "n_coord_OO": 6.182,
+      "r2_A": 4.46,
+      "g2": 1.0893,
+      "D_single_origin_1e-5_cm2_s": 0.3044,
+      "D_multi_origin_1e-5_cm2_s": 1.0298,
+      "dD_yeh_hummer_1e-5_cm2_s": 0.74,
+      "D_mo_yh_corrected_1e-5_cm2_s": 1.7698,
+      "msd_single_fit": {
+        "slope_A2_ps": 0.18262,
+        "intercept_A2": 1.97552
+      },
+      "msd_mo_fit": {
+        "slope_A2_ps": 0.61788,
+        "intercept_A2": 0.564
+      }
+    }
+  ],
+  "ensemble_3x4000": {
+    "T_mean_K": {
+      "mean": 299.2273,
+      "std": 3.9294,
+      "min": 294.932,
+      "max": 302.641
+    },
+    "r1_A": {
+      "mean": 2.82,
+      "std": 0.04,
+      "min": 2.78,
+      "max": 2.86
+    },
+    "g1": {
+      "mean": 2.4968,
+      "std": 0.2594,
+      "min": 2.2711,
+      "max": 2.7802
+    },
+    "n_coord_OO": {
+      "mean": 6.4673,
+      "std": 1.2444,
+      "min": 5.046,
+      "max": 7.361
+    },
+    "D_single_origin_1e-5_cm2_s": {
+      "mean": 1.1386,
+      "std": 0.6758,
+      "min": 0.3662,
+      "max": 1.6213
+    },
+    "D_multi_origin_1e-5_cm2_s": {
+      "mean": 1.7381,
+      "std": 0.4089,
+      "min": 1.2797,
+      "max": 2.0651
+    },
+    "D_mo_yh_corrected_1e-5_cm2_s": {
+      "mean": 2.4782,
+      "std": 0.4089,
+      "min": 2.0198,
+      "max": 2.8052
+    }
+  }
+}

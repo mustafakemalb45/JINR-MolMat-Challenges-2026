@@ -1,0 +1,23 @@
+{
+  "challenge": "Challenge_03",
+  "reaction": "C3H6(g, propene) + H2(g) -> C3H8(g, propane)",
+  "temperature_K": 298.15,
+  "pressure_Pa": 101325.0,
+  "nist_reference": {
+    "source": "NIST Chemistry WebBook / Course Exercise 03 README",
+    "dHf_298K_kJ_mol": {"C3H6_propene": 20.41, "H2": 0.00, "C3H8_propane": -104.70},
+    "drH_298K_kJ_mol": -125.11,
+    "drH_298K_eV": -1.2967,
+    "drH_298K_kcal_mol": -29.90
+  },
+  "species_g2_identifiers": {
+    "H2": {"g2": "H2", "geometry": "linear", "symmetry_number": 2},
+    "C3H6": {"g2": "C3H6_Cs", "geometry": "nonlinear", "symmetry_number": 1, "note": "C3H6_Cs is propene; C3H6_D3h is cyclopropane"},
+    "C3H8": {"g2": "C3H8", "geometry": "nonlinear", "symmetry_number": 2}
+  },
+  "methods": {
+    "MACE": {"model": "MACE-OFF23 (medium)", "dtype": "float64", "device": "cuda", "fmax_eV_A": 0.0005, "vib_delta_A": 0.01},
+    "MOPAC": {"method": "PM7", "task": "1SCF GRADIENTS PRECISE", "fmax_eV_A": 0.0005},
+    "xTB": {"method": "GFN2-xTB", "fmax_eV_A": 0.0005, "vib_delta_A": 0.01}
+  }
+}

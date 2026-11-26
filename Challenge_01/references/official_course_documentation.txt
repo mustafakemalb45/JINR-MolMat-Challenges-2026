@@ -1,0 +1,120 @@
+﻿﻿The One-Day Hybrid School on Molecular and Materials Modeling
+(Enjoy hands-on-exercises on your personal computer !)
+Miroslav Iliaš & Dipayan Sen
+BLTP JINR, Dubna, Moscow oblast, Russia
+
+
+
+
+November 20, 2026
+
+
+
+
+
+
+* Participation is available in person or via Zoom.
+* Participants work on their own personal computers.
+* Attendees install and use the recommended open-source software.
+* All lessons are recorded for later viewing.
+* All working files and course materials are shared.
+* Challenges are based solely on the exercises covered in the lessons.
+* Participants may submit the abstract of a computational exercise they would like to share.
+* Social interactions are possible at https://vk.ru/molmat_modeling.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Introduction
+Setting up the computational apparatus
+* Participants complete initial setup independently on their personal computers.
+* Preferred OS: Linux (native or Windows WSL2) — a “prelude” to HPC clusters or supercomputers.
+* Computer administration tasks (installation, configuration) are carried out by students themselves.
+* Ubuntu distribution is recommended.
+What is needed
+Conda management system:
+conda create -n molmatmodel
+conda activate  molmatmodel
+conda install -c conda-forge ase  mopac nwchem xtb qe pyscf
+pip install torch-dftd 
+pip install --no-deps mace-torch==0.3.16
+pip install alignn==2026.8.11
+pip install dgl -f https://data.dgl.ai/wheels/torch-2.5/cu126/repo.html
+
+
+GitHub repository 
+* https://github.com/Schools-on-Molecular-Materials-Modeling/Molecular-and-Materials-Modeling-2026-November  
+* Explore teaching examples at GitHub Repository
+* Clone the repository to your local computer.
+* Do not work directly inside the cloned repo – instructor(s) will push continuous updates.
+* When updates are made, simply pull changes into your clean local cloned repo and subsequently copy selected files from there into your working directory
+Teaching of Molecular & Materials Modeling 
+Annotation
+Python programming in ASE for molecular & material modeling. Machine learnt Interatomic potentials (MLIPs). Geometry optimization. Reaction thermochemistry. Molecular dynamics.
+
+
+Exercises and challenges
+Exercise 01 
+Setting the computational apparatus (video, files).
+Challenge 01
+See here.
+Exercise 02
+Burning enthalpy of methane calculated with MLIPs, seQM and DFT methods (video, files).
+Challenge 02
+See here.
+Exercise 03
+Hydrogenation enthalpy of ethene, computed with seQM and MLIPs methods  (video, files).
+Challenge 03
+See here.
+Exercise 04
+Standard reaction enthalpy of the Diels–Alder  cycloaddition, computed with  seQM (MOPAC, xTB) and MLIPs (MACE) methods (video, files).
+Challenge 04
+See here.
+Exercise 05
+The coronene dimer - testing the dispersion correction using seQM (MOPAC, xTB) and MLIPs (MACE) methods  (video, files) .
+Challenge 05 
+See here.
+Exercise 06
+Molecular dynamics (MD) simulation of ambient liquid water comparing simulated liquid structure against experimental X-ray/neutron scattering and NMR benchmarks (video, files).
+Challenge 06
+See here.
+How to solve the challenges
+Please complete the challenges in your own public GitHub repository and email the repository URL to milias@theor.jinr.ru. 
+To help us review your work, please ensure your repository follows these guidelines:
+* Organize each challenge into its own subdirectory. We recommend using the naming convention Challenge_N (where  N is the challenge number, e.g., 01, 02, 03...).
+* Include a well-formatted README.md file in each subdirectory. This file must contain a clear description of the challenge and your own solution. Use AI agents to help you with the text and formatting.
+* Provide all software input files, scripts, and relevant configuration files.
+* Include log & output files to verify and prove your work.
+Recorded videos
+* 20 November 2026: Morning Session
+* 20 November 2026: Afternoon Session 
+Questionnaire
+After completing the school, please fill out this short questionnaire: https://forms.gle/aDuUBmL5bhHekyHa8 
+List of all schools
+August 2025  (indico, report)
+February 2026 (indico)
+May 2026 (indico, report)
+August 2026 (indico)
+November 2026 (indico)

@@ -1,0 +1,117 @@
+{
+  "challenge": "Challenge_02",
+  "method": "MOPAC PM7",
+  "versions": {
+    "ase": "3.29.0",
+    "mopac": "23.2.5"
+  },
+  "reaction": "C2H6(g) + 3.5 O2(g) -> 2 CO2(g) + 3 H2O(g)",
+  "species": {
+    "C2H6": {
+      "formula": "C2H6",
+      "n_atoms": 8,
+      "geometry": "nonlinear",
+      "multiplicity": 1,
+      "bfgs_steps": 8,
+      "max_residual_force_eV_A": 0.0004196344334460406,
+      "dHf_298K_eV": -0.7891625121170237,
+      "dHf_298K_kJ_mol": -76.14260768,
+      "expt_dHf_kJ_mol": -83.8,
+      "ZPE_info_only_eV": 1.8455598092208627,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        186.11,
+        921.5,
+        921.5,
+        1139.72,
+        1164.18,
+        1164.18,
+        1301.69,
+        1301.8,
+        1301.82,
+        1301.93,
+        1369.57,
+        1413.79,
+        2667.12,
+        2667.16,
+        2692.31,
+        2692.35,
+        2775.37,
+        2788.78
+      ]
+    },
+    "O2": {
+      "formula": "O2",
+      "n_atoms": 2,
+      "geometry": "linear",
+      "multiplicity": 3,
+      "bfgs_steps": 5,
+      "max_residual_force_eV_A": 0.00016842617954990408,
+      "dHf_298K_eV": -0.3977160471294858,
+      "dHf_298K_kJ_mol": -38.3737652,
+      "expt_dHf_kJ_mol": 0.0,
+      "ZPE_info_only_eV": 0.09943140872769232,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        1603.94
+      ]
+    },
+    "CO2": {
+      "formula": "CO2",
+      "n_atoms": 3,
+      "geometry": "linear",
+      "multiplicity": 1,
+      "bfgs_steps": 3,
+      "max_residual_force_eV_A": 0.0002725000289113278,
+      "dHf_298K_eV": -3.664948463313445,
+      "dHf_298K_kJ_mol": -353.61377248,
+      "expt_dHf_kJ_mol": -393.51,
+      "ZPE_info_only_eV": 0.2950821271770705,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        519.51,
+        519.51,
+        1375.57,
+        2345.41
+      ]
+    },
+    "H2O": {
+      "formula": "H2O",
+      "n_atoms": 3,
+      "geometry": "nonlinear",
+      "multiplicity": 1,
+      "bfgs_steps": 5,
+      "max_residual_force_eV_A": 0.00046104715267110717,
+      "dHf_298K_eV": -2.5064391344797423,
+      "dHf_298K_kJ_mol": -241.83461424000004,
+      "expt_dHf_kJ_mol": -241.83,
+      "ZPE_info_only_eV": 0.4377111027698888,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        1394.75,
+        2809.93,
+        2856.08
+      ]
+    }
+  },
+  "bond_lengths": {
+    "C-C_in_C2H6_A": 1.5243,
+    "C-H_in_C2H6_A": 1.096,
+    "O=O_in_O2_A": 1.1309,
+    "C=O_in_CO2_A": 1.1681,
+    "O-H_in_H2O_A": 0.9553
+  },
+  "energetics": {
+    "dcH_298K_raw_O2_kJ_mol": -1222.2806018,
+    "dcH_298K_raw_O2_eV": -12.668045652995891,
+    "dcH_298K_ref_O2_kJ_mol": -1356.58878,
+    "dcH_298K_ref_O2_eV": -14.060051817949091,
+    "dcH_298K_ref_O2_kcal_mol": -324.2325,
+    "expt_ref_kJ_mol": -1428.7,
+    "abs_error_raw_kJ_mol": 206.41939819999993,
+    "rel_error_raw_pct": 14.4480575488206,
+    "abs_error_ref_kJ_mol": 72.11122,
+    "rel_error_ref_pct": 5.047331140197382
+  },
+  "elapsed_s": 7.4
+}

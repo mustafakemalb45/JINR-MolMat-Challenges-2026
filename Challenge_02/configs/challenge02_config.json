@@ -1,0 +1,20 @@
+{
+  "challenge": "Challenge_02",
+  "reaction": "C2H6(g) + 3.5 O2(g) -> 2 CO2(g) + 3 H2O(g)",
+  "temperature_K": 298.15,
+  "pressure_Pa": 101325.0,
+  "nist_reference": {
+    "source": "NIST Chemistry WebBook / Course Exercise 02 README",
+    "dHf_298K_kJ_mol": {"C2H6": -83.80, "O2": 0.00, "CO2": -393.51, "H2O": -241.83},
+    "dcH_LHV_298K_kJ_mol": -1428.70,
+    "dcH_LHV_298K_eV": -14.8074,
+    "dcH_LHV_298K_kcal_mol": -341.47
+  },
+  "methods": {
+    "MACE": {"model": "MACE-MP-0 (medium)", "dispersion": "D3 (torch-dftd)", "dtype": "float64", "device": "cuda", "fmax_eV_A": 0.0005, "vib_delta_A": 0.01},
+    "MOPAC": {"method": "PM7", "task": "1SCF GRADIENTS PRECISE", "O2_spin": "TRIPLET UHF", "fmax_eV_A": 0.0005},
+    "xTB": {"method": "GFN2-xTB", "O2_uhf": 2, "fmax_eV_A": 0.0005, "vib_delta_A": 0.01},
+    "PySCF": {"xc": "B3LYP", "basis": "6-311++G**", "grid_level": 5, "conv_tol": 1e-10, "O2_spin": "UKS mult=3", "fmax_eV_A": 0.001, "vib_delta_A": 0.01},
+    "NWChem": {"status": "BLOCKED_NATIVE_WIN64", "xc": "B3LYP", "basis": "6-311++G**", "linux_script": "scripts/ethane_combustion_nwchem_linux_ref.py"}
+  }
+}

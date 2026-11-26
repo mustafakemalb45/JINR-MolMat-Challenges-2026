@@ -1,0 +1,124 @@
+{
+  "challenge": "Challenge_03",
+  "method": "MOPAC PM7",
+  "versions": {
+    "ase": "3.29.0",
+    "mopac": "23.2.5"
+  },
+  "reaction": "C3H6(g, propene) + H2(g) -> C3H8(g, propane)",
+  "species": {
+    "H2": {
+      "g2_name": "H2",
+      "formula": "H2",
+      "n_atoms": 2,
+      "bfgs_steps": 4,
+      "max_residual_force_eV_A": 6.634707896790763e-06,
+      "dHf_298K_eV": -1.3881153207307195,
+      "dHf_298K_kJ_mol": -133.93276880000002,
+      "expt_dHf_kJ_mol": 0.0,
+      "ZPE_info_only_eV": 0.34581973577743313,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        5578.45
+      ]
+    },
+    "C3H6": {
+      "g2_name": "C3H6_Cs",
+      "formula": "C3H6",
+      "n_atoms": 9,
+      "bfgs_steps": 28,
+      "max_residual_force_eV_A": 0.00041447410508187003,
+      "dHf_298K_eV": 0.18167868334296436,
+      "dHf_298K_kJ_mol": 17.52932824,
+      "expt_dHf_kJ_mol": 20.41,
+      "ZPE_info_only_eV": 2.0355503228143705,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        79.69,
+        432.67,
+        576.93,
+        949.8,
+        971.88,
+        1040.59,
+        1056.81,
+        1104.75,
+        1222.73,
+        1277.39,
+        1287.13,
+        1321.32,
+        1389.23,
+        1393.36,
+        2319.01,
+        2671.0,
+        2673.99,
+        2717.82,
+        2761.42,
+        2779.57,
+        2808.55
+      ]
+    },
+    "C3H8": {
+      "g2_name": "C3H8",
+      "formula": "C3H8",
+      "n_atoms": 11,
+      "bfgs_steps": 20,
+      "max_residual_force_eV_A": 0.0004057579201978508,
+      "dHf_298K_eV": -1.0012134138319635,
+      "dHf_298K_kJ_mol": -96.60240952,
+      "expt_dHf_kJ_mol": -104.7,
+      "ZPE_info_only_eV": 2.5785527463012605,
+      "n_imaginary_modes": 0,
+      "frequencies_cm1": [
+        136.43,
+        179.97,
+        393.52,
+        828.98,
+        974.3,
+        977.61,
+        982.43,
+        1172.3,
+        1178.75,
+        1180.31,
+        1209.91,
+        1296.78,
+        1299.71,
+        1304.99,
+        1306.98,
+        1329.49,
+        1334.26,
+        1399.39,
+        1406.86,
+        2657.6,
+        2678.54,
+        2679.82,
+        2680.43,
+        2694.06,
+        2745.27,
+        2781.85,
+        2784.33
+      ]
+    }
+  },
+  "bond_lengths": {
+    "H-H_in_H2_A": 0.7595,
+    "CC_in_C3H6_A": [
+      1.3329,
+      1.4899
+    ],
+    "CC_in_C3H8_A": [
+      1.5294,
+      1.5294
+    ]
+  },
+  "energetics": {
+    "dH_298K_raw_H2_kJ_mol": 19.801031040000026,
+    "dH_298K_ref_H2_kJ_mol": -114.13173776,
+    "dH_298K_ref_H2_eV": -1.182892097174928,
+    "dH_298K_ref_H2_kcal_mol": -27.27814,
+    "expt_ref_kJ_mol": -125.11,
+    "abs_error_raw_kJ_mol": 144.91103104,
+    "abs_error_ref_kJ_mol": 10.978262240000006,
+    "rel_error_ref_pct": 8.774887890656228
+  },
+  "elapsed_s": 13.71
+}
